@@ -1,0 +1,73 @@
+# geo-workbench
+
+한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
+
+**[웹 예제 실행](https://jsb3182.github.io/geo-workbench-web/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
+
+## 처음 사용하기
+
+1. 웹에서 **필지 추출 예제**를 누른다. 수림동 가상 필지 3개가 선택된다. 좌표계를 선택한 뒤 GeoPackage 또는 CSV를 내려받는다.
+2. **경계 검수 예제**에서 3cm 떨어진 경계와 보정 전후 면적을 비교한다. 오류 행을 누르면 해당 위치로 확대한다.
+3. **위치 브리핑 예제**를 누르고 근거 JSON을 연다. 공개판은 브라우저가 계산한 결과를 보여준다. 로컬 앱에서는 Ollama를 연동할 수 있다.
+
+|기능|공개 예제|로컬 Windows 앱|
+|---|---|---|
+|지도와 주소|합성 필지, 수림동 4-1에서 4-3까지|브이월드 키와 선택적 geocoder-kr 연동|
+|입출력|CSV·XLSX 읽기, 예제 GPKG와 CSV 출력|GeoTools 기반 GPKG·SHP.zip·CSV 출력, 폴더 읽기|
+|검수|직사각형 예제|EPSG:4326 GeoJSON 업로드, JTS로 5186 단위 검사|
+|위치 안내|좌표 계산|OpenAI 호환 모델과 증거 데이터, SQLite 기록|
+
+실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 브이월드 배경지도는 키를 직접 입력하고 전환했을 때 해당 서비스에 요청한다. 실제 배경지도 출처는 국토교통부 브이월드다.
+
+## Windows 64비트
+
+설치 파일에는 Java 17 런타임이 들어 있다. 디지털 서명이 없는 설치판이므로 [체크섬](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe.sha256)과 대조한다.
+
+```powershell
+Get-FileHash .\GeoWorkbench-0.1.0.exe -Algorithm SHA256
+```
+
+시작 메뉴에서 GeoWorkbench를 실행하면 127.0.0.1의 임의 포트로 브라우저가 열린다. 실제 주소 조회 전 브이월드 키를 설정한다. 지오코더 미연결이나 미일치 시 브이월드로 주소가 전달될 수 있다. 외부 전송이 불가능한 자료를 입력하지 않는다. 서버 프로세스는 창을 닫은 뒤 작업 관리자에서 종료한다. 로컬 파일 폴더 설정은 [데스크톱 안내](https://github.com/jsb3182/geo-workbench-desktop#readme)를 참조한다.
+
+## 모듈과 처리 흐름
+
+|저장소|역할|
+|---|---|
+|[geo-workbench-web](https://github.com/jsb3182/geo-workbench-web)|Vue 3, MapLibre GL JS 지도와 KRDS 작업 패널|
+|[geo-workbench-backend](https://github.com/jsb3182/geo-workbench-backend)|Java 17, eGovFrame Boot 5.0.1, JTS, GeoTools, PostGIS API|
+|[geo-workbench-ai](https://github.com/jsb3182/geo-workbench-ai)|가상 지번과 레이어 기반 데이터 생성, QLoRA 학습·평가 스크립트|
+|[geo-workbench-desktop](https://github.com/jsb3182/geo-workbench-desktop)|웹 정적 파일과 API 통합, jpackage 설치 파일 제작|
+|[geo-workbench-infra](https://github.com/jsb3182/geo-workbench-infra)|배포 워크플로, Uptime Kuma, 선택형 터널, 서울 DB 적재|
+
+```mermaid
+flowchart LR
+  web[지도 작업실] --> api[국내 또는 로컬 API]
+  web --> tiles[브이월드 배경지도]
+  api --> local[로컬 geocoder-kr]
+  api --> vworld[브이월드 주소 및 레이어]
+  api --> jts[JTS와 GeoTools]
+  api --> db[SQLite 또는 서울 PostGIS]
+  api --> llm[로컬 Ollama 또는 국내 모델]
+  ai[가상 학습 데이터] --> train[로컬 GPU 학습과 평가]
+  train -. 검증한 모델만 수동 반영 .-> llm
+```
+
+- [geocoder.gimi9.com](https://geocoder.gimi9.com/)과 [gisman/geocoder-kr](https://github.com/gisman/geocoder-kr)을 참고했다. geocoder-kr은 [CC BY-NC 4.0](https://github.com/gisman/geocoder-kr/blob/main/LICENSE)의 저작자 표시·비상업적 무료 이용 조건을 준수한다. 상업 이용은 제공자와 협의한다. 지오코더 DB는 배포물에 포함되지 않는다.
+- 브이월드와 연속지적도 원본 좌표의 국외 반출을 금지한다. 국내 처리를 확인한 서버와 DB에만 연결한다. 해외 서비스에는 합성 데모만 사용한다. 키·비밀번호와 학습 산출물은 커밋하지 않는다.
+
+## 개발과 운영
+
+```powershell
+git clone https://github.com/jsb3182/gis_search_retry_2.git
+Set-Location gis_search_retry_2
+foreach ($part in 'web','backend','ai','desktop','infra') {
+    git clone "https://github.com/jsb3182/geo-workbench-$part.git"
+}
+.\geo-workbench-ai\scripts\init-data.ps1
+```
+
+데이터 초기화는 E:가 있는 로컬 학습 환경에서만 필요하다. E:\geo_ai_data 아래 datasets에는 학습·평가용 JSONL, cache에는 모델 캐시, outputs에는 체크포인트와 어댑터, geocoder_db에는 로컬 DB를 저장한다. 코드·환경설정·가상환경·저장소는 모두 분리한다.
+
+개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
+
+실서비스 연결에는 국내 API, [Supabase 서울](https://supabase.com/docs/guides/platform/regions), Cloudflare 배포 인증과 브이월드 키가 필요하다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
