@@ -4,6 +4,8 @@
 
 **[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.0/GeoWorkbench-0.2.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.0)
 
+[2026년 12월 12일 검증 결과와 알려진 제약](docs/verification-2026-12-12.md) · [배포 버전과 설치 파일 확인](scripts/test-release.ps1)
+
 ## 배포 상태
 
 |항목|확인한 범위|
