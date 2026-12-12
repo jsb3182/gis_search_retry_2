@@ -2,14 +2,14 @@
 
 한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
 
-**[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
+**[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.0/GeoWorkbench-0.2.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.0)
 
 ## 배포 상태
 
 |항목|확인한 범위|
 |---|---|
-|[웹 데모](https://geo-workbench-33r.pages.dev/)|브이월드 하이브리드와 3D 건물, 단건 주소 조회를 지원한다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 합성 필지와 파일을 브라우저에서 처리한다.|
-|[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
+|[운영 지도](https://geo-workbench-33r.pages.dev/)|브이월드 하이브리드와 3D 건물, 도로명·지번·장소 검색, 필지와 레이어 조회를 지원한다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 예비 주소에서는 합성 지도로 시작한다.|
+|[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
 |[서울 DB 점검](https://github.com/jsb3182/geo-workbench-infra/actions/workflows/keepalive-supabase.yml)|Supabase 서울에 PostGIS를 적용했다. 상태 전용 함수가 SQL 응답과 공간 확장 및 테이블 존재 여부를 확인한다. 매 3일 점검한다.|
 |[Java 컨테이너](https://github.com/jsb3182/geo-workbench-backend/actions/workflows/container.yml)|격리된 PostGIS에서 검증하고 GHCR에 게시했다. 실제 좌표 처리는 국내 호스팅과 연결 경로 검증이 필요하다.|
 
@@ -18,6 +18,14 @@
 ## 지도 보기
 
 [운영 지도](https://geo-workbench-33r.pages.dev/)는 서울시청 주변 2D 하이브리드로 시작한다. 오른쪽 위의 **3D**를 누르면 브이월드 지형과 건물이 표시된다. 건물 표시, 기울기와 회전을 조절하고 기본·위성·하이브리드 사이를 전환할 수 있다. **2D**로 돌아오면 같은 위치를 평면에서 볼 수 있다. 주소를 검색하거나 지도 위 한 지점을 누르면 브이월드에 직접 조회한다.
+
+## 주소와 필지 찾기
+
+1. **장소명**으로 서울시청을 검색하면 이름이 일치하는 결과가 먼저 보인다. **도로명주소**로 서울특별시 중구 세종대로 110을 검색할 수도 있다.
+2. **지번주소**로 서울특별시 중구 태평로1가 31을 검색한 다음 **이 필지 조회**를 누르면 경계를 확인할 수 있다. **필지 검색**에서는 법정동 코드와 지번 목록을 입력한다. 여러 지번은 쉼표나 줄바꿈으로 나눈다.
+3. **데이터 추출**에서 지도 영역, 선택 필지, 읍면동 중 하나로 조회 범위를 정한다. 공개판은 한 번에 최대 1,000건을 표시한다. 실제 주소 파일을 일괄 처리하려면 Windows 앱을 사용한다.
+
+공개판은 운영 주소에서만 공용 지도 키를 받는다. 검색어와 조회 영역은 국내 브이월드에 직접 요청한다. [사이트맵](https://geo-workbench-33r.pages.dev/sitemap.xml)과 [검색 로봇 안내](https://geo-workbench-33r.pages.dev/robots.txt)는 배포 때 외부에서 읽을 수 있는지 확인한다.
 
 ## 스냅 검수
 
@@ -31,19 +39,19 @@
 
 |기능|공개 웹|로컬 Windows 앱|
 |---|---|---|
-|지도와 주소|브이월드 2D·3D, 주소 검색과 클릭 위치 조회, 수림동 합성 예제|브이월드 키와 선택적 geocoder-kr 연동|
-|입출력|CSV·XLSX 읽기, 예제 GPKG와 CSV 출력|GeoTools 기반 GPKG·SHP.zip·CSV 출력, 폴더 읽기|
-|검수|GeoJSON·SHP·GeoPackage 면 레이어 최대 8개, 레이어 내부와 레이어 간 검수|EPSG:4326 GeoJSON 업로드, JTS로 5186 단위 검사|
+|지도와 주소|브이월드 2D·3D, 도로명·지번·장소 검색과 클릭 위치 조회, 수림동 합성 예제|브이월드 키와 선택적 geocoder-kr 연동|
+|입출력|CSV·XLSX 읽기, 조회 결과 GPKG와 CSV 출력|GeoTools 기반 GPKG·SHP.zip·CSV 출력, 폴더 읽기|
+|검수|GeoJSON·SHP·GeoPackage 면 레이어 최대 8개, 레이어 내부와 레이어 간 검수|웹과 동일한 8개 면 레이어 검수, 로컬 기록 저장|
 |위치 안내|좌표 계산|OpenAI 호환 모델과 증거 데이터, SQLite 기록|
 
 실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 Cloudflare Pages와 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 공용 브라우저 키는 등록한 Cloudflare 운영 주소에만 제공하며 방문자에게 보인다. 예비 주소는 합성 지도로 시작한다. 실지도와 예제 지도는 분리했다. 실제 배경지도 출처는 국토교통부 브이월드다.
 
 ## Windows 64비트
 
-설치 파일에는 Java 17 런타임이 들어 있다. 디지털 서명이 없는 설치판이므로 [체크섬](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe.sha256)과 대조한다.
+설치 파일에는 Java 17 런타임이 들어 있다. 디지털 서명이 없는 설치판이므로 [체크섬](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.0/GeoWorkbench-0.2.0.exe.sha256)과 대조한다.
 
 ```powershell
-Get-FileHash .\GeoWorkbench-0.1.0.exe -Algorithm SHA256
+Get-FileHash .\GeoWorkbench-0.2.0.exe -Algorithm SHA256
 ```
 
 시작 메뉴에서 GeoWorkbench를 실행하면 127.0.0.1의 임의 포트로 브라우저가 열린다. 실제 주소 조회 전 브이월드 키를 설정한다. 지오코더 미연결이나 미일치 시 브이월드로 주소가 전달될 수 있다. 외부 전송이 불가능한 자료를 입력하지 않는다. 서버 프로세스는 창을 닫은 뒤 작업 관리자에서 종료한다. 로컬 파일 폴더 설정은 [데스크톱 안내](https://github.com/jsb3182/geo-workbench-desktop#readme)를 참조한다.
@@ -61,7 +69,7 @@ Get-FileHash .\GeoWorkbench-0.1.0.exe -Algorithm SHA256
 ```mermaid
 flowchart LR
   web[지도 작업실] --> api[국내 또는 로컬 API]
-  web --> tiles[브이월드 WMTS와 WebGL 3D, 주소 조회]
+  web --> tiles[브이월드 WMTS와 WebGL 3D, 주소·장소·필지·레이어 조회]
   api --> local[로컬 geocoder-kr]
   api --> vworld[브이월드 주소 및 레이어]
   api --> jts[JTS와 GeoTools]
@@ -72,7 +80,7 @@ flowchart LR
 ```
 
 - [geocoder.gimi9.com](https://geocoder.gimi9.com/)과 [gisman/geocoder-kr](https://github.com/gisman/geocoder-kr)을 참고했다. geocoder-kr은 [CC BY-NC 4.0](https://github.com/gisman/geocoder-kr/blob/main/LICENSE)의 저작자 표시·비상업적 무료 이용 조건을 준수한다. 상업 이용은 제공자와 협의한다. 지오코더 DB는 배포물에 포함되지 않는다.
-- 브이월드와 연속지적도 원본 좌표의 국외 반출을 금지한다. 국내 처리를 확인한 서버와 DB에만 연결한다. 해외 서비스에는 합성 데모만 사용한다. 키·비밀번호와 학습 산출물은 커밋하지 않는다.
+- 브이월드와 연속지적도 원본 좌표의 국외 반출을 금지한다. 국내 처리를 확인한 서버와 DB에만 연결한다. 해외 정적 호스팅에는 소스에서 빌드한 웹 화면과 합성 예제만 배포하며 사용자 좌표와 검색어는 보내지 않는다. 키·비밀번호와 학습 산출물은 커밋하지 않는다.
 
 ## 개발과 운영
 
