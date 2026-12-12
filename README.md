@@ -2,33 +2,37 @@
 
 한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
 
-**[웹 예제 실행](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
+**[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
 
 ## 배포 상태
 
 |항목|확인한 범위|
 |---|---|
-|[웹 데모](https://geo-workbench-33r.pages.dev/)|Cloudflare Pages에 게시했다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 합성 필지와 파일을 브라우저에서 처리한다.|
+|[웹 데모](https://geo-workbench-33r.pages.dev/)|브이월드 하이브리드와 3D 건물, 단건 주소 조회를 지원한다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 합성 필지와 파일을 브라우저에서 처리한다.|
 |[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
 |[서울 DB 점검](https://github.com/jsb3182/geo-workbench-infra/actions/workflows/keepalive-supabase.yml)|Supabase 서울에 PostGIS를 적용했다. 상태 전용 함수가 SQL 응답과 공간 확장 및 테이블 존재 여부를 확인한다. 매 3일 점검한다.|
 |[Java 컨테이너](https://github.com/jsb3182/geo-workbench-backend/actions/workflows/container.yml)|격리된 PostGIS에서 검증하고 GHCR에 게시했다. 실제 좌표 처리는 국내 호스팅과 연결 경로 검증이 필요하다.|
 
 서울 DB의 두 테이블에는 행 수준 보안을 적용했다. 일반 클라이언트의 테이블 직접 접근을 차단했고, 상태 함수는 성공 여부만 반환한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에서 실행 리전과 점검 범위를 확인할 수 있다.
 
-## 처음 사용하기
+## 지도 보기
+
+[운영 지도](https://geo-workbench-33r.pages.dev/)는 서울시청 주변 2D 하이브리드로 시작한다. 오른쪽 위의 **3D**를 누르면 브이월드 지형과 건물이 표시된다. 건물 표시, 기울기와 회전을 조절하고 기본·위성·하이브리드 사이를 전환할 수 있다. **2D**로 돌아오면 같은 위치를 평면에서 볼 수 있다. 주소를 검색하거나 지도 위 한 지점을 누르면 브이월드에 직접 조회한다.
+
+## 합성 예제 사용하기
 
 1. 웹에서 **필지 추출 예제**를 누른다. 수림동 가상 필지 3개가 선택된다. 좌표계를 선택한 뒤 GeoPackage 또는 CSV를 내려받는다.
 2. **경계 검수 예제**에서 3cm 떨어진 경계와 보정 전후 면적을 비교한다. 오류 행을 누르면 해당 위치로 확대한다.
 3. **위치 브리핑 예제**를 누르고 근거 JSON을 연다. 공개판은 브라우저가 계산한 결과를 보여준다. 로컬 앱에서는 Ollama를 연동할 수 있다.
 
-|기능|공개 예제|로컬 Windows 앱|
+|기능|공개 웹|로컬 Windows 앱|
 |---|---|---|
-|지도와 주소|합성 필지, 수림동 4-1에서 4-3까지|브이월드 키와 선택적 geocoder-kr 연동|
+|지도와 주소|브이월드 2D·3D, 주소 검색과 클릭 위치 조회, 수림동 합성 예제|브이월드 키와 선택적 geocoder-kr 연동|
 |입출력|CSV·XLSX 읽기, 예제 GPKG와 CSV 출력|GeoTools 기반 GPKG·SHP.zip·CSV 출력, 폴더 읽기|
 |검수|직사각형 예제|EPSG:4326 GeoJSON 업로드, JTS로 5186 단위 검사|
 |위치 안내|좌표 계산|OpenAI 호환 모델과 증거 데이터, SQLite 기록|
 
-실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 Cloudflare Pages와 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 브이월드 배경지도는 키를 직접 입력하고 전환했을 때 해당 서비스에 요청한다. 실제 배경지도 출처는 국토교통부 브이월드다.
+실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 Cloudflare Pages와 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 공용 브라우저 키는 등록한 Cloudflare 운영 주소에만 제공하며 방문자에게 보인다. 예비 주소는 합성 지도로 시작한다. 실지도와 예제 지도는 분리했다. 실제 배경지도 출처는 국토교통부 브이월드다.
 
 ## Windows 64비트
 
@@ -44,7 +48,7 @@ Get-FileHash .\GeoWorkbench-0.1.0.exe -Algorithm SHA256
 
 |저장소|역할|
 |---|---|
-|[geo-workbench-web](https://github.com/jsb3182/geo-workbench-web)|Vue 3, MapLibre GL JS 지도와 KRDS 작업 패널|
+|[geo-workbench-web](https://github.com/jsb3182/geo-workbench-web)|Vue 3, MapLibre GL JS, 브이월드 WebGL 3.0과 KRDS 작업 패널|
 |[geo-workbench-backend](https://github.com/jsb3182/geo-workbench-backend)|Java 17, eGovFrame Boot 5.0.1, JTS, GeoTools, PostGIS API|
 |[geo-workbench-ai](https://github.com/jsb3182/geo-workbench-ai)|가상 지번과 레이어 기반 데이터 생성, QLoRA 학습·평가 스크립트|
 |[geo-workbench-desktop](https://github.com/jsb3182/geo-workbench-desktop)|웹 정적 파일과 API 통합, jpackage 설치 파일 제작|
@@ -53,7 +57,7 @@ Get-FileHash .\GeoWorkbench-0.1.0.exe -Algorithm SHA256
 ```mermaid
 flowchart LR
   web[지도 작업실] --> api[국내 또는 로컬 API]
-  web --> tiles[브이월드 배경지도]
+  web --> tiles[브이월드 WMTS와 WebGL 3D, 주소 조회]
   api --> local[로컬 geocoder-kr]
   api --> vworld[브이월드 주소 및 레이어]
   api --> jts[JTS와 GeoTools]
@@ -81,4 +85,4 @@ foreach ($part in 'web','backend','ai','desktop','infra') {
 
 개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
 
-실서비스에서 주소와 원본 좌표를 처리하려면 국내 API와 서버 전용 DB 계정, 브이월드 키를 준비한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
+서버 측 대량 처리와 공간자료 추출에는 국내 API와 서버 전용 DB 계정, 별도의 브이월드 키를 준비한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
