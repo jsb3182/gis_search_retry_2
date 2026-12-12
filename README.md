@@ -2,16 +2,23 @@
 
 한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
 
-**[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.0/GeoWorkbench-0.2.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.0)
+**[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.2/GeoWorkbench-0.2.2.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)
 
-[2026년 12월 12일 검증 결과와 알려진 제약](docs/verification-2026-12-12.md) · [배포 버전과 설치 파일 확인](scripts/test-release.ps1)
+[이전 버전 0.2.0의 검증 기록](docs/verification-2026-12-12.md) · [배포 버전과 설치 파일 확인](scripts/test-release.ps1)
+
+## 7단계 변경 사항
+
+- [지오 워크벤치](https://geo-workbench-33r.pages.dev/)의 검색용 이름에 geo-workbench와 지오워크벤치를 함께 명시했다. 검색 결과가 나오지 않으면 주소창에 `geo-workbench-33r.pages.dev`를 입력한다.
+- 필지의 법정동 코드와 공간자료 추출의 읍면동 코드를 분리했다. 입력을 바꾸면 이전 선택과 그에 의존하는 결과를 지우고 뒤늦은 응답을 무시한다. 지도 타일이 늦게 실패해도 입력 오류 안내가 먼저 보인다.
+- 스냅 검수에서 대향 경계의 단면을 비교해 가운데만 벌어진 10cm 틈을 찾고, 모서리만 가까운 경우를 제외한다. 원본 ID, SHP 레코드 번호 또는 GeoPackage 정수 기본키가 있으면 결과에 표시한다.
+- 공개 웹에서 검수 작업량을 제한하고 공용 키 조회 횟수를 탭 안에서만 센다. 선택형 터널은 업무 API와 분리했다. 운영 지도의 브이월드 요청은 국내 서비스로 직접 보낸다.
 
 ## 배포 상태
 
 |항목|확인한 범위|
 |---|---|
 |[운영 지도](https://geo-workbench-33r.pages.dev/)|브이월드 하이브리드와 3D 건물, 도로명·지번·장소 검색, 필지와 레이어 조회를 지원한다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 예비 주소에서는 합성 지도로 시작한다.|
-|[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
+|[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
 |[서울 DB 점검](https://github.com/jsb3182/geo-workbench-infra/actions/workflows/keepalive-supabase.yml)|Supabase 서울에 PostGIS를 적용했다. 상태 전용 함수가 SQL 응답과 공간 확장 및 테이블 존재 여부를 확인한다. 매 3일 점검한다.|
 |[Java 컨테이너](https://github.com/jsb3182/geo-workbench-backend/actions/workflows/container.yml)|격리된 PostGIS에서 검증하고 GHCR에 게시했다. 실제 좌표 처리는 국내 호스팅과 연결 경로 검증이 필요하다.|
 
@@ -31,7 +38,7 @@
 
 ## 스냅 검수
 
-웹의 **스냅 검수 → 레이어 추가**에서 GeoJSON, SHP 또는 SHP ZIP, GeoPackage 파일을 여러 개 선택한다. 파일을 합쳐 최대 20MB, 면 레이어 8개까지 검사한다. SHP의 .prj를 함께 선택하거나 좌표계를 직접 지정한다. GeoPackage에서는 면 테이블마다 한 레이어로 센다. 레이어별 또는 레이어 간 검사를 선택할 수 있다. 도형은 브라우저에서만 처리하고 원본 파일을 변경하지 않는다. [검수 범위와 보정 기준](https://github.com/jsb3182/geo-workbench-web#스냅-검수)
+웹의 **스냅 검수 → 레이어 추가**에서 GeoJSON, SHP 또는 SHP ZIP, GeoPackage 파일을 여러 개 선택한다. 파일을 합쳐 최대 20MB, 면 레이어 8개까지 검사한다. 웹에서는 면 2만 건, 정점 40만 개, 비교 후보 10만 쌍, 작업당 60초를 한도로 둔다. SHP의 .prj를 함께 선택하거나 좌표계를 직접 지정한다. GeoPackage에서는 면 테이블마다 한 레이어로 센다. 레이어별 또는 레이어 간 검사를 선택할 수 있다. 도형은 브라우저에서만 처리하고 원본 파일을 변경하지 않는다. [검수 범위와 보정 기준](https://github.com/jsb3182/geo-workbench-web#스냅-검수)
 
 ## 합성 예제 사용하기
 
@@ -50,10 +57,10 @@
 
 ## Windows 64비트
 
-설치 파일에는 Java 17 런타임이 들어 있다. 디지털 서명이 없는 설치판이므로 [체크섬](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.0/GeoWorkbench-0.2.0.exe.sha256)과 대조한다.
+설치 파일에는 Java 17 런타임이 들어 있다. 디지털 서명이 없는 설치판이므로 [체크섬](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.2/GeoWorkbench-0.2.2.exe.sha256)과 대조한다.
 
 ```powershell
-Get-FileHash .\GeoWorkbench-0.2.0.exe -Algorithm SHA256
+Get-FileHash .\GeoWorkbench-0.2.2.exe -Algorithm SHA256
 ```
 
 시작 메뉴에서 GeoWorkbench를 실행하면 127.0.0.1의 임의 포트로 브라우저가 열린다. 실제 주소 조회 전 브이월드 키를 설정한다. 지오코더 미연결이나 미일치 시 브이월드로 주소가 전달될 수 있다. 외부 전송이 불가능한 자료를 입력하지 않는다. 서버 프로세스는 창을 닫은 뒤 작업 관리자에서 종료한다. 로컬 파일 폴더 설정은 [데스크톱 안내](https://github.com/jsb3182/geo-workbench-desktop#readme)를 참조한다.
