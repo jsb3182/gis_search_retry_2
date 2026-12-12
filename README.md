@@ -2,13 +2,13 @@
 
 한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
 
-**[웹 예제 실행](https://jsb3182.github.io/geo-workbench-web/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
+**[웹 예제 실행](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
 
 ## 배포 상태
 
 |항목|확인한 범위|
 |---|---|
-|[웹 데모](https://jsb3182.github.io/geo-workbench-web/)|GitHub Pages에서 합성 필지를 처리한다. 사용자의 공간 파일을 서버에 업로드하지 않는다.|
+|[웹 데모](https://geo-workbench-33r.pages.dev/)|Cloudflare Pages에 게시했다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 합성 필지와 파일을 브라우저에서 처리한다.|
 |[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
 |[서울 DB 점검](https://github.com/jsb3182/geo-workbench-infra/actions/workflows/keepalive-supabase.yml)|Supabase 서울에 PostGIS를 적용했다. 상태 전용 함수가 SQL 응답과 공간 확장 및 테이블 존재 여부를 확인한다. 매 3일 점검한다.|
 |[Java 컨테이너](https://github.com/jsb3182/geo-workbench-backend/actions/workflows/container.yml)|격리된 PostGIS에서 검증하고 GHCR에 게시했다. 실제 좌표 처리는 국내 호스팅과 연결 경로 검증이 필요하다.|
@@ -28,7 +28,7 @@
 |검수|직사각형 예제|EPSG:4326 GeoJSON 업로드, JTS로 5186 단위 검사|
 |위치 안내|좌표 계산|OpenAI 호환 모델과 증거 데이터, SQLite 기록|
 
-실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 브이월드 배경지도는 키를 직접 입력하고 전환했을 때 해당 서비스에 요청한다. 실제 배경지도 출처는 국토교통부 브이월드다.
+실제 지적 정보와 개인 주소를 공개 데모의 예제로 사용하지 않는다. 공개판은 Cloudflare Pages와 GitHub Pages에서 실행되며 업무용 백엔드나 Supabase에 연결하지 않는다. 브이월드 배경지도는 키를 직접 입력하고 전환했을 때 해당 서비스에 요청한다. 실제 배경지도 출처는 국토교통부 브이월드다.
 
 ## Windows 64비트
 
@@ -81,4 +81,4 @@ foreach ($part in 'web','backend','ai','desktop','infra') {
 
 개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
 
-실서비스에서 주소와 원본 좌표를 처리하려면 국내 API와 서버 전용 DB 계정, 브이월드 키를 준비한다. Cloudflare 자동 게시에는 배포 인증이 필요하다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
+실서비스에서 주소와 원본 좌표를 처리하려면 국내 API와 서버 전용 DB 계정, 브이월드 키를 준비한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
