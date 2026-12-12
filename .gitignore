@@ -53,8 +53,4 @@ checkpoint-*/
 *.bin
 
 # 하위 저장소는 각자 이력을 관리한다.
-/geo-workbench-web/
-/geo-workbench-backend/
-/geo-workbench-ai/
-/geo-workbench-desktop/
-/geo-workbench-infra/
+/geo-workbench-*/

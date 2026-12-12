@@ -116,12 +116,20 @@
    - 운영·데이터 도구: `uptime-kuma` Docker Compose, 내 PC 공개용 `cloudflared`(Cloudflare Tunnel) Docker Compose 템플릿, Cloudflare R2 PMTiles 업로드 가이드, 공통 `renovate.json`, Sentry 알림 설정 가이드, 로컬 QGIS 정제 `.gpkg` → Supabase 서울 PostGIS 원클릭 적재 스크립트(`scripts/sync_gpkg.ps1`, `ogr2ogr` 기반).
 
 ================================================================
-6. 단계별 실행 지시 (엄격 준수)
+6. 단계별 실행 지시 및 Git 원격 푸시 규칙 (엄격 준수)
 ================================================================
-한 번에 모두 생성하지 말고 아래 Phase 순서대로 진행하라. 각 Phase 완료 시 한국어로 변경 사항과 검증 결과를 5줄 이내로 요약 보고하고 멈춰라.
+한 번에 모두 생성하지 말고 아래 Phase 순서대로 진행하라.
+각 Phase가 끝나면 멈추기 전에 반드시 아래 [Git 정리·커밋·푸시 규칙]을 실행한 뒤, 한국어 5줄 이내로 변경 사항·검증 결과·푸시된 커밋 해시를 보고하고 멈춰라.
 
 - Phase 1: 허브(`gis_search_retry_2`) 및 신규 5개 레포(`jsb3182/geo-workbench-*`) 폴더 스캐폴딩(`AGENTS.md`, `.codexignore`, `.gitignore`, `renovate.json`, 원격 GitHub 연결) 및 `geo-workbench-ai/scripts/init-data.ps1`에 데이터 전용 폴더 초기화 스크립트 작성.
 - Phase 2: `geo-workbench-backend` 구현(`geocoder-kr`/`geocoder.gimi9.com` 단건·배치 지오코딩·역지오코딩·좌표변환, 비정형 지번 파서, 브이월드 추출기, JTS `STRtree` 국소 스냅 검사기, `ST_AsMVT`, 검수/신고/헬스체크) 및 TDD 단위 테스트 통과.
 - Phase 3: `geo-workbench-web` KRDS 기반 GIS 워크벤치 UI(지오코딩·대량 파일 변환 탭 포함) + 데모 프리셋 3종 구현 → `hallmark` 감사·수정 → `playwright` MCP E2E 검증.
 - Phase 4: `geo-workbench-ai`에서 `E:\geo_ai_data\datasets` 합성 JSONL 1,000건 생성·검증 및 로컬 NVIDIA GPU QLoRA 학습·평가 스크립트 작성, 백엔드 AI 브리핑 연동.
 - Phase 5: `geo-workbench-desktop`(`jpackage` EXE + `geocoder-kr` 사이드카) 및 `geo-workbench-infra`(Cloudflare Pages/R2·Render/Koyeb·Supabase 절전 방지·Cloudflare Tunnel·Uptime Kuma·Sentry·`sync_gpkg.ps1`) 완성, 허브 레포(`gis_search_retry_2`) 통합 `README.md` 작성 후 전체 `$ponytail:ponytail-review` 실행.
+
+- [필수 Git 정리·커밋·푸시 규칙]
+  - 허브(`gis_search_retry_2`)의 `.gitignore`에 `geo-workbench-*/`를 반드시 등록해 하위 5개 레포가 중복 추적되지 않게 하라.
+  - 허브와 5개 하위 레포 모두 기본·배포 브랜치는 `main`으로 유지한다. 사용자가 승인한 개발 통합 브랜치 `develop`은 각 저장소의 `main`에서 시작하고 로컬과 GitHub 원격에 같은 이름으로 관리한다.
+  - 로컬 작업 브랜치는 같은 이름의 `origin` 브랜치에 연결하고 푸시 후 두 커밋이 같은지 확인한다. GitHub MCP의 `create_branch`로 임의의 원격 브랜치를 생성하지 않는다. 기존 브랜치는 사용자 승인 없이 삭제하지 않는다.
+  - 작업 완료 후에는 불필요한 임시·빌드 파일을 정리하고, 변경된 모든 레포지토리에서 `git status` 확인 → `git add` → 한국어 커밋 메시지 작성 → `git push -u origin main`까지 완료하라.
+  - 인증·권한 문제로 `git push`가 실패하면 넘어가지 말고 실패 원인과 사용자가 실행할 명령어를 즉시 보고하라.
