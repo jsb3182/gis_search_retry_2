@@ -4,6 +4,17 @@
 
 **[웹 예제 실행](https://jsb3182.github.io/geo-workbench-web/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.1.0/GeoWorkbench-0.1.0.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)
 
+## 배포 상태
+
+|항목|확인한 범위|
+|---|---|
+|[웹 데모](https://jsb3182.github.io/geo-workbench-web/)|GitHub Pages에서 합성 필지를 처리한다. 사용자의 공간 파일을 서버에 업로드하지 않는다.|
+|[Windows 앱](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.1.0)|자바 런타임을 포함한 서명 없는 64비트 설치판이다.|
+|[서울 DB 점검](https://github.com/jsb3182/geo-workbench-infra/actions/workflows/keepalive-supabase.yml)|Supabase 서울에 PostGIS를 적용했다. 상태 전용 함수가 SQL 응답과 공간 확장 및 테이블 존재 여부를 확인한다. 매 3일 점검한다.|
+|[Java 컨테이너](https://github.com/jsb3182/geo-workbench-backend/actions/workflows/container.yml)|격리된 PostGIS에서 검증하고 GHCR에 게시했다. 실제 좌표 처리는 국내 호스팅과 연결 경로 검증이 필요하다.|
+
+서울 DB의 두 테이블에는 행 수준 보안을 적용했다. 일반 클라이언트의 테이블 직접 접근을 차단했고, 상태 함수는 성공 여부만 반환한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에서 실행 리전과 점검 범위를 확인할 수 있다.
+
 ## 처음 사용하기
 
 1. 웹에서 **필지 추출 예제**를 누른다. 수림동 가상 필지 3개가 선택된다. 좌표계를 선택한 뒤 GeoPackage 또는 CSV를 내려받는다.
@@ -70,4 +81,4 @@ foreach ($part in 'web','backend','ai','desktop','infra') {
 
 개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
 
-실서비스 연결에는 국내 API, [Supabase 서울](https://supabase.com/docs/guides/platform/regions), Cloudflare 배포 인증과 브이월드 키가 필요하다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
+실서비스에서 주소와 원본 좌표를 처리하려면 국내 API와 서버 전용 DB 계정, 브이월드 키를 준비한다. Cloudflare 자동 게시에는 배포 인증이 필요하다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
