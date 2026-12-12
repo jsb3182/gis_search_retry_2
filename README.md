@@ -8,6 +8,12 @@
 
 [이전 버전 0.2.0의 검증 기록](docs/verification-2026-12-12.md) · [배포 버전과 설치 파일 확인](scripts/test-release.ps1)
 
+## 공간정보 GIS 사용법
+
+[주소 지오코딩과 역지오코딩](https://geo-workbench-33r.pages.dev/guides/geocoding/) · [GPS 좌표 변환](https://geo-workbench-33r.pages.dev/guides/coordinates/) · [연속지적도와 GIS 데이터 추출](https://geo-workbench-33r.pages.dev/guides/gis-data/) · [폴리곤 경계 공간분석](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/)
+
+각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
+
 ## 7단계 변경 사항
 
 - [지오 워크벤치](https://geo-workbench-33r.pages.dev/)의 검색용 이름에 geo-workbench와 지오워크벤치를 함께 명시했다. 검색 결과가 나오지 않으면 주소창에 `geo-workbench-33r.pages.dev`를 입력한다.
