@@ -14,6 +14,12 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 11단계 · 한국어로 필지 분석하기
+
+1. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)에 “전체 1000㎡ 이상 필지 개수”를 입력한다. 검색한 필지, 스냅 검수의 도면, 엑셀 연결 결과 또는 추출한 면 중 하나를 고른다. 자료가 없으면 가상 필지 3개로 연습할 수 있다.
+2. 범위와 조건을 확인하고 **분석 실행**을 누른다. “현재 화면 500㎡ 이하 필지 평균 면적”, “여기 반경 500m에 걸치는 필지 면적 합계”도 사용할 수 있다. 결과에서 레이어 이름, 전체·해당 건수와 계산 기준을 확인한다. 자세한 내용은 [분석 사용법](https://geo-workbench-33r.pages.dev/guides/chat/#parcels)에 있다.
+3. 공개판은 설치 없이 브라우저에서 해석하고 계산한다. 이 PC의 Qwen을 선택하면 질문만 로컬 추론기에 전달하고 조건이 일치할 때 계산한다. [학습과 평가 기록](https://github.com/jsb3182/geo-workbench-ai/blob/main/TRAINING.md#spatial)에서 필지와 경로에 다른 모델을 쓰는 이유를 확인할 수 있다.
+
 ## 10단계 · 엑셀과 공간자료 연계
 
 1. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서 CSV나 XLSX 첫 시트를 연다. 자동 추천된 주소 열을 확인한다. 19자리 필지 고유번호(PNU)는 엑셀에서 처음부터 텍스트로 저장한다.
@@ -97,7 +103,7 @@ Get-FileHash .\GeoWorkbench-0.2.2.exe -Algorithm SHA256
 |---|---|
 |[geo-workbench-web](https://github.com/jsb3182/geo-workbench-web)|Vue 3, MapLibre GL JS, 브이월드 WebGL 3.0과 KRDS 작업 패널|
 |[geo-workbench-backend](https://github.com/jsb3182/geo-workbench-backend)|Java 17, eGovFrame Boot 5.0.1, JTS, GeoTools, PostGIS API|
-|[geo-workbench-ai](https://github.com/jsb3182/geo-workbench-ai)|가상 지번과 레이어 기반 데이터 생성, QLoRA 학습·평가 스크립트|
+|[geo-workbench-ai](https://github.com/jsb3182/geo-workbench-ai)|GIS·법정동·KTDB 자료 처리, QLoRA 학습·평가, 로컬 경로·필지 질문 해석|
 |[geo-workbench-desktop](https://github.com/jsb3182/geo-workbench-desktop)|웹 정적 파일과 API 통합, jpackage 설치 파일 제작|
 |[geo-workbench-infra](https://github.com/jsb3182/geo-workbench-infra)|배포 워크플로, Uptime Kuma, 선택형 터널, 서울 DB 적재|
 
@@ -110,7 +116,7 @@ flowchart LR
   api --> jts[JTS와 GeoTools]
   api --> db[SQLite 또는 서울 PostGIS]
   api --> llm[로컬 Ollama 또는 국내 모델]
-  ai[가상 학습 데이터] --> train[로컬 GPU 학습과 평가]
+  ai[GIS 및 한국어 질의 자료] --> train[로컬 GPU 학습과 평가]
   train -. 검증한 모델만 수동 반영 .-> llm
 ```
 
@@ -130,7 +136,7 @@ foreach ($part in 'web','backend','ai','desktop','infra') {
 
 데이터 초기화는 E:가 있는 로컬 학습 환경에서만 필요하다. E:\geo_ai_data 아래 datasets에는 학습·평가용 JSONL, cache에는 모델 캐시, outputs에는 체크포인트와 어댑터, geocoder_db에는 로컬 DB를 저장한다. 코드·환경설정·가상환경·저장소는 모두 분리한다.
 
-개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
+개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 최초 합성 자료 800건과 평가 자료 200건에 경로·KTDB·필지 질의를 더해 v0.5.0은 학습 3,254건, 평가 572건으로 검증했다. 학습·평가는 별도 GPU 작업이다.
 
 서버 측 대량 처리와 공간자료 추출에는 국내 API와 서버 전용 DB 계정, 별도의 브이월드 키를 준비한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
 
