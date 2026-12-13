@@ -14,6 +14,12 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 9단계 변경 사항
+
+- [2D 스냅 검수 열기](https://geo-workbench-33r.pages.dev/#snap)에서 레이어를 끌어 순서를 바꾸고 표시와 투명도를 조절한다. 지도에서 숨긴 레이어도 검수와 전체 파일 저장에 포함한다.
+- 표 아이콘을 눌러 속성을 검색한다. 표와 지도에서 여러 면을 선택하고 GeoPackage·SHP ZIP으로 따로 저장한다. 보정 전후 비교에서 오류 위치로 확대하면 양쪽 화면을 같은 축척으로 볼 수 있다.
+- [제작자 소개](https://geo-workbench-33r.pages.dev/guides/creator/)에서 정성범의 GIS 프로젝트를, [참고 자료와 출처](https://geo-workbench-33r.pages.dev/guides/about/)에서 공개 자료와 모듈별 소스 코드를 확인한다.
+
 ## 8단계 변경 사항
 
 - [스냅 검수](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/)에서 기준 레이어와 보정 허용오차를 고른다. 오류를 선택해 보정하면 다시 검사하며 실행 취소로 직전 변경을 되돌린다.
