@@ -115,3 +115,7 @@ foreach ($part in 'web','backend','ai','desktop','infra') {
 개발 시 백엔드에서 LOCAL_PORT=18761을 지정한 뒤 Maven으로 패키징하고 웹에서 npm ci와 npm run dev를 실행한다. 테스트와 실행 명령은 모듈별 README에 있다. 합성 학습 자료는 학습 800건과 평가 200건으로 재생성한다. 학습·평가는 별도 GPU 작업이다.
 
 서버 측 대량 처리와 공간자료 추출에는 국내 API와 서버 전용 DB 계정, 별도의 브이월드 키를 준비한다. [운영 가이드](https://github.com/jsb3182/geo-workbench-infra#readme)에 등록 위치, 리전 조건과 모니터링 절차가 있다. 무료 서비스의 상시 가동은 보장되지 않는다.
+
+### 설치 없이 쓰는 공간분석
+
+[공개 챗봇](https://geo-workbench-33r.pages.dev/#chat)에서 한국어로 장소 두 곳의 최단거리, 반경, 면적과 도심 소통정보를 요청할 수 있다. [사용법](https://geo-workbench-33r.pages.dev/guides/chat/)과 [jsb3182의 제작자 소개 및 출처](https://geo-workbench-33r.pages.dev/guides/about/)를 참고한다. 공개판은 브라우저의 경량 분류기와 공개 도로망을 사용하고 로컬 Qwen과 KTDB 원본은 별도로 관리한다.
