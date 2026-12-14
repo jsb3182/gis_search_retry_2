@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps)
+2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md)
 
-**공개 웹에 18단계 첫 침수·최고 수심 시각 바로가기를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**공개 웹에 19단계 교차 영역 추출을 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -12,7 +12,7 @@
 |자료 추출|지도 영역·선택 필지·읍면동으로 조회하고 공개 웹에서 GeoPackage와 CSV를 내려받는다. Windows에서는 SHP ZIP도 지원한다.|공개 웹은 조회당 최대 1,000건이다. 브이월드 공용 키의 탭당 한도는 20회다.|
 |전국 3D|[거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 위성영상·지형·건물을 비교하고 [침수 실험](https://geo-workbench-33r.pages.dev/#flood)에서 가상 강우를 재생한다.|높이는 층수에서 추정한다. 보행은 가상 표현이며 침수 실험을 재난 예보로 사용할 수 없다.|
 |엑셀·CSV|주소·지번·PNU로 검색한 필지 또는 불러온 도면과 연결한다. 성공·중복·미일치·실패별로 수정하고 재처리한다.|XLSX 첫 시트나 CSV 1만 행까지 지원한다. 같은 값으로 여러 경계가 나오면 직접 확인해야 한다.|
-|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
+|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차 영역 추출, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
 |서버·운영|서울 Supabase 비공개 PostgreSQL·PostGIS에 전국 교통 자료를 적재하고 검증본을 게시한다. 배포 후 GitHub 실행기에서 비로그인 접속과 HTTPS·보안 헤더를 검사한다.|교통은 배치 시점 자료다. 실시간 상황 또는 국내 업무 API 상시 공개와 구분한다.|
 |AI|한국어로 레이어 전체·현재 화면·반경과 면적 조건을 지정하고 필지 수, 합계·평균·최대 면적을 확인한다.|웹 기본 모드에서는 기기에서 계산한다. 선택형 로컬 Qwen은 필지 분석에 v0.5.0을, 경로에 v0.4.1을 사용한다. 일반 대화 정확도는 별도 검증이 필요하다.|
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-18단계까지 검증을 마쳤다. 19단계는 다음 작업 제안이다.
+19단계까지 검증을 마쳤다. 20단계는 후속 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -94,9 +94,14 @@
 - [첫 침수와 최고 수심](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-jumps)을 누르면 해당 강우 조건과 경과 시간으로 이동한다. 지점 비교에서는 현재 조건과 지점 번호를 유지한다. 미침수와 종료 시점만 잠긴 곳을 구분한다.
 - [검증 기록](flood-comparison.md#time-jumps)에 시간 지도 대조, 작은 화면, 키보드 조작과 공개 서비스 시험 결과를 남겼다. 웹 기능·수정 브랜치에서 운영 키 없이 전체 웹 시험을 실행하도록 했다.
 
-### 19단계 제안 · 지도에서 선택한 공간자료로 분석하기
+### 19단계 · 두 레이어 교차 영역 추출 완료
 
-QGIS처럼 레이어 목록에서 입력 자료를 선택하고 도구를 실행하는 흐름을 검토한다. 첫 대상은 두 레이어가 겹치는 영역을 추출하는 작업이다. 전체와 선택한 도형을 구분하고 좌표계, 빈 결과, 잘못된 도형을 안내한다. 결과를 새 레이어로 표시하고 원본은 그대로 둔다. 합성 자료로 QGIS의 결과 건수·면적과 대조하고 파일이 외부로 전송되지 않는지 확인한다.
+- [스냅 검수의 교차 도구](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#intersection)에서 A와 B의 전체 면 또는 선택한 면을 교차한다. 원본 8개 슬롯을 유지하고 결과 레이어의 표시와 투명도를 따로 조절한다.
+- 원본 행 번호와 쌍별 면적을 EPSG:5186 GeoPackage에 저장한다. [검증 기록](layer-intersection.md)에 QGIS 비교, 기기 내 처리, 선택과 오류 처리 및 공개판 시험을 남겼다.
+
+### 20단계 제안 · 영역 자르기와 제외하기
+
+교차 분석과 같은 입력 목록에서 **잘라내기**와 **차집합**을 선택할 수 있게 한다. B 안에 든 A 부분 또는 B를 제외한 A 부분을 돌려주는 작업이다. B 내부의 중복 영역을 한 번만 계산하고, A의 각 면에서 두 결과의 면적 합이 원래 면적과 일치하는지 검증한다. 결과는 별도 레이어로 관리하고 QGIS와 대조한다.
 
 ## 운영 과제와 작업 원칙
 
