@@ -69,6 +69,8 @@
 
 ## 배포 상태
 
+[12월 14일 배포 실패 원인과 복구 기록](docs/deployment-check-2026-12-14.md) · [운영 버전](https://geo-workbench-33r.pages.dev/revision.txt) · [데모 버전](https://jsb3182.github.io/geo-workbench-web/revision.txt)
+
 |항목|확인한 범위|
 |---|---|
 |[운영 지도](https://geo-workbench-33r.pages.dev/)|브이월드 하이브리드와 3D 건물, 도로명·지번·장소 검색, 필지와 레이어 조회를 지원한다. [GitHub Pages 예비 주소](https://jsb3182.github.io/geo-workbench-web/)에서도 실행할 수 있다. 예비 주소에서는 합성 지도로 시작한다.|
