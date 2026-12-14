@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition)
+2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md)
 
-**공개 웹에 20단계 잘라내기와 차집합을 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**공개 웹에 21단계 속성별 디졸브를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -12,7 +12,7 @@
 |자료 추출|지도 영역·선택 필지·읍면동으로 조회하고 공개 웹에서 GeoPackage와 CSV를 내려받는다. Windows에서는 SHP ZIP도 지원한다.|공개 웹은 조회당 최대 1,000건이다. 브이월드 공용 키의 탭당 한도는 20회다.|
 |전국 3D|[거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 위성영상·지형·건물을 비교하고 [침수 실험](https://geo-workbench-33r.pages.dev/#flood)에서 가상 강우를 재생한다.|높이는 층수에서 추정한다. 보행은 가상 표현이며 침수 실험을 재난 예보로 사용할 수 없다.|
 |엑셀·CSV|주소·지번·PNU로 검색한 필지 또는 불러온 도면과 연결한다. 성공·중복·미일치·실패별로 수정하고 재처리한다.|XLSX 첫 시트나 CSV 1만 행까지 지원한다. 같은 값으로 여러 경계가 나오면 직접 확인해야 한다.|
-|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
+|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 속성별 디졸브, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
 |서버·운영|서울 Supabase 비공개 PostgreSQL·PostGIS에 전국 교통 자료를 적재하고 검증본을 게시한다. 배포 후 GitHub 실행기에서 비로그인 접속과 HTTPS·보안 헤더를 검사한다.|교통은 배치 시점 자료다. 실시간 상황 또는 국내 업무 API 상시 공개와 구분한다.|
 |AI|한국어로 레이어 전체·현재 화면·반경과 면적 조건을 지정하고 필지 수, 합계·평균·최대 면적을 확인한다.|웹 기본 모드에서는 기기에서 계산한다. 선택형 로컬 Qwen은 필지 분석에 v0.5.0을, 경로에 v0.4.1을 사용한다. 일반 대화 정확도는 별도 검증이 필요하다.|
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-20단계까지 검증을 마쳤다. 21단계는 후속 제안이다.
+21단계까지 검증을 마쳤다. 22단계는 후속 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -104,9 +104,14 @@
 - [스냅 검수의 면 분석](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#partition)에서 A를 B의 안쪽과 바깥쪽으로 나눈다. 겹치는 B를 한 번만 세고, A의 각 행에서 안팎 면적의 합이 원래 면적과 일치하는지 검사한다.
 - 두 결과는 각각 켜고 끄거나 따로 저장할 수 있다. [검증 기록](layer-intersection.md#partition)에 QGIS의 잘라내기·차집합과 대조한 결과, 원본 행 복원과 공개판 시험을 남겼다.
 
-### 21단계 제안 · 속성값별로 경계 합치기
+### 21단계 · 속성값별로 경계 합치기 완료
 
-행정동이나 지목처럼 같은 속성값을 가진 면을 합쳐 내부 경계를 없애는 디졸브를 제안한다. 예를 들어 지목별로 겹치지 않는 실제 면적을 구할 때 쓴다. 전체 또는 선택한 면에서 기준 열을 고르고 그룹별 원본 건수, 합치기 전 면적의 합, 중복을 뺀 면적을 비교한다. 빈 값과 서로 떨어진 면의 처리 기준을 정하고 QGIS와 대조한다.
+- [디졸브](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#dissolve)에서 한 레이어의 전체 또는 선택한 면을 속성값별로 합친다. 그룹별 원본 건수와 합치기 전후 면적, 중복으로 차감한 면적을 확인하고 해당 그룹을 지도에서 찾을 수 있다.
+- 전체 순면적은 기준 열 없이 한 그룹으로 합쳐 구한다. [검증 기록](layer-dissolve.md)에 그룹별 합계와 전체 순면적의 차이, QGIS 대조와 저장 필드, 공개판 시험을 남겼다.
+
+### 22단계 제안 · 필지 주변에 거리별 버퍼 만들기
+
+예를 들어 선택한 사업 구역에서 50m 이내인 범위를 그린다. 개별 필지별 버퍼와 겹친 부분을 합친 버퍼를 구분하고, 사업 구역 자체를 제외한 바깥 띠의 면적도 확인할 수 있도록 제안한다. 미터 단위와 모서리 처리 기준을 표시하고 구멍·다중 면·서로 겹치는 범위를 QGIS와 대조한다.
 
 ## 운영 과제와 작업 원칙
 
