@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map)
+2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map)
 
-**공개 웹에 14단계 침수 증감 지도를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**공개 웹에 15단계 침수 시간 지도를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-14단계까지 검증을 마쳤다. 15단계는 다음 작업 제안이다.
+15단계까지 검증을 마쳤다. 16단계는 다음 작업 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -74,9 +74,14 @@
 - [합성 예제와 검증 기록](flood-comparison.md#change-map)에 격자 5,260개와 시간표 91개 시점을 QGIS에서 다시 계산한 방법을 기록했다. 실제 지역에서는 위치가 포함되지 않은 집계만 저장한다.
 - 공개 데모 빌드와 게시를 분리하고 빌드별 파일명을 지정했다. 합성 데모는 메인 브랜치에서만 게시한다.
 
-### 15단계 제안 · 침수 시작 시각과 지속 시간
+### 15단계 · 첫 침수 시각과 누적 시간 지도 완료
 
-같은 칸의 시간별 수심을 살펴 처음 1cm 이상이 된 시각과 임계값 이상인 시간을 지도에 표시한다. 처음부터 마른 곳과 계산이 끝날 때까지 잠긴 곳을 구분하고 2분 단위 기록의 한계를 안내한다.
+- [시간 지도](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-time)에서 처음 잠긴 시각과 누적 시간, 한 지점의 침수 횟수를 확인한다. 같은 2분 간격의 기록을 사용하고 종료 이후의 상태는 추정하지 않는다.
+- [검증 사례](flood-comparison.md#timing-map)에 조건별 시간 구간 면적과 종료 시점 필터, 격자별 누적 값과 시계열의 대조 방법을 기록했다. 실제 지역은 위치 없는 집계 CSV만 저장한다.
+
+### 16단계 제안 · 선택 지점의 수심 그래프
+
+선택한 한 칸에서 A와 B의 수심 변화를 한 그래프로 비교한다. 수심 1cm 이상인 구간과 중간에 물이 빠진 구간을 구분하고, 그래프에서 시각을 선택하면 3D 지도도 그때로 이동하는 방식을 검토한다.
 
 ## 운영 과제와 작업 원칙
 
