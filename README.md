@@ -14,6 +14,12 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 17단계 · 한 강우 조건에서 세 지점의 수심 비교하기
+
+[침수 실험](https://geo-workbench-33r.pages.dev/#flood)을 계산한 뒤 지면을 누르고 **수심 그래프 → 지점 비교**를 연다. 두 곳을 더 고르면 세 곳의 수심과 침수 시간을 한 그래프에서 볼 수 있다. A·B 조건을 바꿔도 시각과 지점을 유지한다.
+
+[지점 비교 사용법](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-points) · [재현 방법과 검증 기록](docs/flood-comparison.md#point-comparison)
+
 ## 16단계 · 선택 지점 수심 그래프
 
 [3D 침수 실험](https://geo-workbench-33r.pages.dev/#flood)을 계산하고 건물 밖 지면을 누른 뒤 **수심 그래프**를 연다. A 실선과 B 점선은 같은 칸의 수심이고 색 띠는 수심 1cm 이상인 구간이다. 그래프를 누르면 지도도 해당 시각으로 이동한다.
