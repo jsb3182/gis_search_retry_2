@@ -40,3 +40,11 @@
 - 각 거리에서 원본 A를 개별 완충하고 합친다. EPSG:5186에서 90도당 12개 선분으로 곡선을 근사한다. 각 단계에서 누적 면적을 가장 바깥쪽 버퍼에서 사업 구역을 뺀 값과 대조한다.
 - 브라우저의 작업자에서 분석하며 웹 상한은 입력 면 2만 개, 정점 40만 개, 누적 후보 쌍 10만 개, 작업 시간 60초다. 한도를 넘으면 범위를 줄인다.
 - 엑셀에는 원본 행 번호와 계산에 필요한 수치만 담고 파일명, 입력 속성, 좌표는 담지 않는다. GeoPackage는 구간 경계가 포함되므로 공유 범위를 직접 확인한다.
+
+## 검증과 배포 기록
+
+- 웹 `feature/distance-band-stats`에서 구간 분석·엑셀 계산 `dbe2055`, 지도·표·QGIS 비교 `a0ae6a5`, 사용 안내 `9811a5e` 순으로 반영했다. [최종 브랜치 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/49277104330) 통과 후 [웹 메인 c8739a3](https://github.com/jsb3182/geo-workbench-web/commit/c8739a3)에 병합했다.
+- 로컬 집중 시험 98개가 통과했다. 사업 구역이 겹치거나 떨어진 경우, 다중 면, 빈 구간, 선 접촉, 선택 변경, 거리와 작업 한도, 5개 구간의 2만 행 저장을 확인했다. 320~1270px 화면에서 조작했다. 의존성 감사에서 알려진 취약점 0건, 화면 검사에서 실패·경고 0건이었다. 변경분의 인증 정보와 전송 경로, 엑셀 수식과 원본 속성 포함 여부도 검사했다.
+- 로컬, 기능 브랜치와 운영 배포에서 각각 206개 통과, 로컬 GPU와 별도 모델이 필요한 기존 시험 2개 제외를 확인했다. [GitHub Pages](https://github.com/jsb3182/geo-workbench-web/actions/runs/49278755679)와 [웹과 API 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49278756798)가 모두 성공했다. 격리된 PostGIS에서 권한과 재적재를 확인했다.
+- 로컬 서버를 종료한 뒤 [데모](https://jsb3182.github.io/geo-workbench-web/#snap) 38개와 [운영판](https://geo-workbench-33r.pages.dev/#snap) 26개가 통과했다. 운영판 첫 조회에서 버전이 달라 검사를 중단했다. 재조회에서 같은 웹 커밋을 확인한 뒤 모든 검사를 다시 실행했다. 비로그인 접근, HTTPS 전환, 보안 헤더와 공개 안내를 확인했다.
+- 운영판에서 합성 자료로 내려받은 GeoPackage를 QGIS 4.2에서 대조했다. 세 구간의 합집합과 8m 단일 바깥 띠의 경계 및 면적이 일치했다. openpyxl로 엑셀 세 시트의 원본 행, 숫자, 백분율, 증감과 집계 기준을 대조했다. 시험 코드는 [브라우저 시험](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/impacts-ui.spec.ts)과 [독립 검증](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/verify_bands.py)에 있다.
