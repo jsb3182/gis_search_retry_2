@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md)
+2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md)
 
-**공개 웹에 22단계 거리별 버퍼와 바깥 띠를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**공개 웹에 23단계 영향권 필지 분석을 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -12,7 +12,7 @@
 |자료 추출|지도 영역·선택 필지·읍면동으로 조회하고 공개 웹에서 GeoPackage와 CSV를 내려받는다. Windows에서는 SHP ZIP도 지원한다.|공개 웹은 조회당 최대 1,000건이다. 브이월드 공용 키의 탭당 한도는 20회다.|
 |전국 3D|[거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 위성영상·지형·건물을 비교하고 [침수 실험](https://geo-workbench-33r.pages.dev/#flood)에서 가상 강우를 재생한다.|높이는 층수에서 추정한다. 보행은 가상 표현이며 침수 실험을 재난 예보로 사용할 수 없다.|
 |엑셀·CSV|주소·지번·PNU로 검색한 필지 또는 불러온 도면과 연결한다. 성공·중복·미일치·실패별로 수정하고 재처리한다.|XLSX 첫 시트나 CSV 1만 행까지 지원한다. 같은 값으로 여러 경계가 나오면 직접 확인해야 한다.|
-|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 속성별 디졸브, 거리별 버퍼와 바깥 띠, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
+|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 속성별 디졸브, 거리별 버퍼와 바깥 띠, 영향권 필지 추출, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
 |서버·운영|서울 Supabase 비공개 PostgreSQL·PostGIS에 전국 교통 자료를 적재하고 검증본을 게시한다. 배포 후 GitHub 실행기에서 비로그인 접속과 HTTPS·보안 헤더를 검사한다.|교통은 배치 시점 자료다. 실시간 상황 또는 국내 업무 API 상시 공개와 구분한다.|
 |AI|한국어로 레이어 전체·현재 화면·반경과 면적 조건을 지정하고 필지 수, 합계·평균·최대 면적을 확인한다.|웹 기본 모드에서는 기기에서 계산한다. 선택형 로컬 Qwen은 필지 분석에 v0.5.0을, 경로에 v0.4.1을 사용한다. 일반 대화 정확도는 별도 검증이 필요하다.|
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-22단계까지 검증을 마쳤다. 23단계는 후속 제안이다.
+23단계까지 검증을 마쳤다. 24단계는 후속 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -114,9 +114,14 @@
 - [스냅 검수의 버퍼](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#buffer)에서 선택한 면이나 레이어 전체에 거리를 적용한다. 하나로 합칠 때와 필지별로 계산할 때의 차이를 설명하고, 원본을 포함한 버퍼와 제외한 바깥 띠를 각각 지도에 표시하고 저장한다.
 - [검증 기록](layer-buffer.md)에 거리와 모서리 처리 기준, 구멍·다중 면·중복 사례의 QGIS 대조와 운영 확인을 남겼다.
 
-### 23단계 제안 · 영향권 안의 필지 찾기
+### 23단계 · 영향권 안의 필지 찾기 완료
 
-계산한 버퍼나 바깥 띠를 다시 업로드하지 않고 다른 면 레이어와 비교하는 작업을 제안한다. 예를 들어 사업 구역 50m 이내에 걸친 필지와 완전히 들어온 필지를 구별한다. 각 필지에서 겹친 면적과 비율을 계산해 지도와 표에서 함께 확인한다. 경계만 닿는 면과 동일 필지의 중복 집계 기준을 정하고 QGIS와 대조한다.
+- [영향권 필지 찾기](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#impacts)에서 계산한 버퍼나 바깥 띠를 다른 레이어와 비교한다. 원본 행별로 완전 포함과 부분 포함을 구분하며 경계만 닿는 면은 제외한다.
+- 교차 면적과 비율을 표에서 확인하고 행 번호로 지도를 확대한다. 두 분류의 필지 전체를 각각 저장한다. [검증 기록](buffer-parcels.md)에 집계 기준, QGIS 대조와 공개판 시험을 남겼다.
+
+### 24단계 제안 · 면적과 비율로 영향 필지 선별하기
+
+교차 면적이나 필지에서 차지하는 비율이 기준 이상인 행을 추려 지도와 표를 함께 갱신하는 기능을 제안한다. 예를 들어 50m 바깥 띠가 필지의 30% 이상을 차지하는 행만 선별해 저장한다. 표시용 반올림 전 수치로 비교하고 기준과 같은 값의 포함 여부를 명시한다. 원본 속성 복사 없이 필지 목록을 엑셀로도 저장할 수 있도록 검토한다.
 
 ## 운영 과제와 작업 원칙
 
