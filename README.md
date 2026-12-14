@@ -4,7 +4,7 @@
 
 **[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.2/GeoWorkbench-0.2.2.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)
 
-[진행 현황과 개발 계획](docs/roadmap.md) · [2026년 12월 13일 작업일지](docs/worklog-2026-12-13.md)
+[진행 현황과 개발 계획](docs/roadmap.md) · [12월 14일 QGIS 공유 검토](docs/map-sharing.md) · [12월 13일 작업일지](docs/worklog-2026-12-13.md)
 
 [이전 버전 0.2.0의 검증 기록](docs/verification-2026-12-12.md) · [배포 버전과 설치 파일 확인](scripts/test-release.ps1)
 
@@ -13,6 +13,10 @@
 [주소 지오코딩과 역지오코딩](https://geo-workbench-33r.pages.dev/guides/geocoding/) · [GPS 좌표 변환](https://geo-workbench-33r.pages.dev/guides/coordinates/) · [연속지적도와 GIS 데이터 추출](https://geo-workbench-33r.pages.dev/guides/gis-data/) · [폴리곤 경계 공간분석](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/)
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
+
+## 12단계 · 같은 레이어를 QGIS에서 검토하기
+
+[합성 지도](https://jsb3182.github.io/geo-workbench-web/)의 **필지 추출 예제**에서 GeoPackage를 한 번 내려받고 각자 사본을 연다. 같은 파일인지 SHA-256으로 확인한 뒤 `result` 레이어에서 필지 3개와 EPSG:5186을 확인한다. [공유 절차와 시험 결과](docs/map-sharing.md)에 원본과 사본을 비교하는 방법과 기존 벡터 타일의 제공 범위를 정리했다. 현 단계에서는 PostGIS·GeoTools를 유지한다.
 
 ## 11단계 · 한국어로 필지 분석하기
 
