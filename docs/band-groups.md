@@ -31,3 +31,13 @@
 ## 3D 렌더링 점검
 
 Chrome에서 일시 정지한 3D 거리와 침수 지도에 WebGL 연결 손실과 복구를 재현했다. 복구 직후 화면이 빈 상태로 남는 문제를 수정했다. 카메라와 계산 상태를 유지한 채 현재 장면을 다시 그린다. 거리 화면은 재생을 멈추면 조작이나 화면 갱신이 필요할 때만 프레임을 요청한다.
+
+- [거리 상세](https://geo-workbench-33r.pages.dev/#street)와 [침수 실험](https://geo-workbench-33r.pages.dev/#flood)의 합성 장면에서 복구 전후의 픽셀을 비교했다. 수정 전 두 시험이 실패했고 수정 후 두 시험이 통과했다. [복구 회귀 시험](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/render-restore.spec.ts)에 절차를 기록했다.
+- 운영판 배포 전후 부산 해운대 바로가기에서 브이월드 지형과 건물 19개를 확인했고 그중 16개에 층수 정보가 있었다. 거리 상세와 도시 전경을 전환하고 건물 표시를 껐다가 켰다. 이 건수는 해당 화면에서 조회한 표본이다. 외벽은 가상 표현이고 높이는 층수로 추정한다. 실제 건물 원본과 좌표, 키는 저장소에 넣지 않았다.
+
+## 검증과 배포 기록
+
+- 웹 `feature/band-attributes-3d`에서 3D 복구 `6c0363f`, 운영판 복구 시험 `1cfbfba`, 집계와 엑셀 `8ac94fb`, 화면과 QGIS 대조 `bb651db`, 사용 안내 `e20856d` 순으로 반영했다. [최종 브랜치 검증](https://github.com/jsb3182/geo-workbench-web/actions/runs/49283399076) 통과 후 [웹 메인 18f13c8](https://github.com/jsb3182/geo-workbench-web/commit/18f13c8)에 병합했다.
+- 로컬 지도·3D 시험 51개와 공간분석 등 집중 시험 106개가 통과했다. 전체 시험은 로컬, 원격 기능 브랜치와 배포에서 각각 214개 통과, GPU와 별도 모델이 필요한 기존 시험 2개 제외였다. 2만 개 그룹의 마지막 행과 필터 범위를 확인했다. 화면 검사 실패와 경고는 0건이었고 의존성 감사에서 알려진 취약점은 0건이었다.
+- [데모 게시](https://github.com/jsb3182/geo-workbench-web/actions/runs/49284670798)와 [웹과 API 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49284671438)가 성공했다. PostGIS 권한과 재적재를 시험했다. 로컬 시험 서버를 종료한 뒤 공개 데모 42개, 운영판 30개가 통과했다. 비로그인 접근, HTTPS 전환, 보안 헤더, 새 사용 안내와 두 배포 버전을 확인했다.
+- 운영판에서 합성 입력으로 만든 엑셀을 openpyxl로 읽고 QGIS 4.2에서 지목별로 구간과 필지를 다시 교차했다. Python의 결측값을 문자열로 변환하던 검증 코드 오류를 고친 뒤 그룹별 건수·면적과 5건·44㎡ 합계가 일치했다. [독립 검증](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/verify_band_groups.py)으로 수식 형태의 값이 문자로 저장되는지 확인했다.
