@@ -16,9 +16,15 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 20단계 · 잘라내기와 차집합
+
+[스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에 2D 면 레이어 두 개를 추가한다. **면 분석**에서 잘라내기나 차집합을 고르고 A에 필지, B에 사업 구역을 지정하면 구역 안팎의 면적을 함께 볼 수 있다. 두 결과를 각각 지도에 표시하고 GeoPackage로 저장할 수 있다.
+
+[계산 예시](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#partition) · [QGIS 대조와 검증 기록](docs/layer-intersection.md#partition)
+
 ## 19단계 · 두 레이어 교차 영역 추출
 
-[스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 두 면 레이어를 추가한 뒤 **교차 영역 추출**을 연다. 두 입력에서 각각 전체 면이나 선택한 면을 고른다. 겹치는 부분은 새 결과 레이어로 확인하고 원본 행 번호와 면적을 담아 GeoPackage로 저장할 수 있다.
+[스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 두 면 레이어를 추가한 뒤 **면 분석 → 교차**를 선택한다. 두 입력에서 각각 전체 면이나 선택한 면을 고른다. 겹치는 부분은 새 결과 레이어로 확인하고 원본 행 번호와 면적을 담아 GeoPackage로 저장할 수 있다.
 
 [교차 분석 사용법](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#intersection) · [QGIS 대조와 검증 기록](docs/layer-intersection.md)
 
