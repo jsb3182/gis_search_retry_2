@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison)
+2026년 12월 14일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps)
 
-**공개 웹에 17단계 세 지점 수심 비교를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**공개 웹에 18단계 첫 침수·최고 수심 시각 바로가기를 배포했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-17단계까지 검증을 마쳤다. 18단계는 다음 작업 제안이다.
+18단계까지 검증을 마쳤다. 19단계는 다음 작업 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -89,9 +89,14 @@
 - [지점 비교](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-points)에서 최대 세 곳을 같은 시간축으로 본다. 번호표와 선 모양으로 지점을 구분하고 강우 조건을 바꿔도 지점과 시각을 유지한다.
 - [검증 기록](flood-comparison.md#point-comparison)에 빈 번호 재사용, 모서리 겹침, 좁은 화면, 지점과 지역 전환, 실제 지역의 자료 보호 및 배포 결과를 남겼다.
 
-### 18단계 제안 · 지점별 주요 시각 바로가기
+### 18단계 · 지점별 주요 시각 바로가기 완료
 
-각 지점의 첫 침수 시각, 최고 수심 시각과 누적 침수 시간을 한눈에 확인하고 첫 침수와 최고 수심 시각을 누르면 해당 시점으로 지도를 이동하는 기능을 검토한다. 침수되지 않은 곳과 마지막에만 잠긴 곳은 따로 표시한다. 비교 목록을 외부에 전송하거나 따로 저장하지 않는다.
+- [첫 침수와 최고 수심](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-jumps)을 누르면 해당 강우 조건과 경과 시간으로 이동한다. 지점 비교에서는 현재 조건과 지점 번호를 유지한다. 미침수와 종료 시점만 잠긴 곳을 구분한다.
+- [검증 기록](flood-comparison.md#time-jumps)에 시간 지도 대조, 작은 화면, 키보드 조작과 공개 서비스 시험 결과를 남겼다. 웹 기능·수정 브랜치에서 운영 키 없이 전체 웹 시험을 실행하도록 했다.
+
+### 19단계 제안 · 지도에서 선택한 공간자료로 분석하기
+
+QGIS처럼 레이어 목록에서 입력 자료를 선택하고 도구를 실행하는 흐름을 검토한다. 첫 대상은 두 레이어가 겹치는 영역을 추출하는 작업이다. 전체와 선택한 도형을 구분하고 좌표계, 빈 결과, 잘못된 도형을 안내한다. 결과를 새 레이어로 표시하고 원본은 그대로 둔다. 합성 자료로 QGIS의 결과 건수·면적과 대조하고 파일이 외부로 전송되지 않는지 확인한다.
 
 ## 운영 과제와 작업 원칙
 
