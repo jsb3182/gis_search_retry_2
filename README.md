@@ -14,6 +14,12 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 16단계 · 선택 지점 수심 그래프
+
+[3D 침수 실험](https://geo-workbench-33r.pages.dev/#flood)을 계산하고 건물 밖 지면을 누른 뒤 **수심 그래프**를 연다. A 실선과 B 점선은 같은 칸의 수심이고 색 띠는 수심 1cm 이상인 구간이다. 그래프를 누르면 지도도 해당 시각으로 이동한다.
+
+[그래프 사용법](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#rain-depth) · [수림동 재현 사례와 검증 기록](docs/flood-comparison.md#depth-chart)
+
 ## 15단계 · 처음 잠긴 시각과 누적 침수 시간 확인하기
 
 [3D 침수 실험](https://geo-workbench-33r.pages.dev/#flood)을 계산한 뒤 **시간 지도**를 누른다. 처음 잠긴 곳과 오래 잠긴 곳을 나눠 보고, **종료 시 침수만**으로 마지막 시점에 남은 구역을 확인한다. 지면을 누르면 침수 횟수도 표시된다.
