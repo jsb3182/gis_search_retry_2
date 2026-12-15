@@ -44,6 +44,13 @@
 
 타일 시간은 로컬 HTTP 응답을 읽는 구간만 측정했다. 서버 시작과 WFS 도형 조회는 포함하지 않았다. WFS는 최초 630ms, 재시작 뒤 622ms가 걸렸다. GeoWebCache의 적중률은 PNG 타일 기준이다. 한 지역에서 측정한 값이며 전국 속도나 브이월드와의 성능 차이를 뜻하지 않는다.
 
+### 건물 캐시 배포 확인
+
+2026년 12월 15일 웹 [8228346](https://github.com/jsb3182/geo-workbench-web/commit/8228346)과 인프라 [4a73d56](https://github.com/jsb3182/geo-workbench-infra/commit/4a73d56)을 각 메인에 병합했다. 원본과 실제 지역의 캐시는 원격 저장소와 배포물에 포함하지 않았다.
+
+- [웹 기능 브랜치](https://github.com/jsb3182/geo-workbench-web/actions/runs/49449600642)와 [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49450909381) 각각 278개 통과. 로컬 GPU 등 별도 자원이 필요한 AI 시험 2개 제외. 인프라 Node.js 시험 35개, [캐시 합성 시험](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49450235121)과 Windows 실제 서버 재시작 시험 통과. 웹과 인프라 스크립트의 의존성 감사에서 알려진 취약점 0건.
+- [GitHub 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/49450908687) 56개, 운영 주소 37개 시험 통과. 비로그인 접속, HTTPS 전환, 보안 헤더, 검색 문서와 버전 일치를 확인했다. 운영 주소에서 합성 파일을 열어 타일 9장, 건물 표시, 통학로, 조회 화면 복귀를 확인했다. 해당 동작 중 건물 조회나 로드뷰 연결, 로컬 서버 접근, 파일 전송 및 스크립트 오류는 관측되지 않았다.
+
 ## 실내와 거리 사진을 보는 방법
 
 - **실내지도**는 별도의 MapLibre 화면이다. 합성 문화관 예제로 연습하거나 사용 권한이 있는 경위도 GeoJSON 도면을 연다. Polygon 또는 MultiPolygon의 `properties.level`에 한 층만 적는다. 지하 1층은 -1, 1층은 0, 2층은 1이다. [실내 태그](https://wiki.openstreetmap.org/wiki/Simple_Indoor_Tagging)의 `indoor`, `name`, `level:ref`도 읽는다. 층과 구역을 선택하고 입체로 표시할 수 있다. 높이는 표시용이다. 최대 2MB, 80개 층, 1,000개 구역, 구역당 정점 2,000개, 총 5만 개까지다.
