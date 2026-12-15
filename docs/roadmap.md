@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 16일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 16일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [3D 통학로와 실내지도](school-street.md)
 
-**37단계에서는 필지별 보기에서 고른 항목의 이력만 별도 엑셀로 저장할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**38단계에서는 필지 이력 조회 조건에 맞는 모든 페이지를 한 번에 선택하고, 직전 추가분만 취소할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-37단계까지의 작업과 단계별 검증 기록을 정리했다.
+38단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -189,9 +189,14 @@
 - [선택 이력 엑셀 저장](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#selected-history)에서 선택한 항목의 모든 회차와 유형별 건수를 저장한다. 화면 밖에 있는 선택이나 도형 없는 항목도 포함한다.
 - [선택과 전체 저장의 검산 결과](selected-history.md)에 원본 행 번호 오류, 중복 건수, 선택 유지와 초기화, 10만 항목 중 2개를 고른 시험을 정리했다.
 
+### 38단계 · 조회 결과 전체 선택 완료
+
+- [필지별 보기](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#filtered-history)에서 조회 개수와 추가할 개수를 확인하고 모든 페이지를 한 번에 선택한다. 선택 이력 엑셀에는 조회 조건 밖의 기존 선택도 포함된다.
+- [선택과 취소 검산](filtered-history.md)에 직접 다시 고른 항목, 마지막 페이지, 필터 변경, 재발과 도형 없는 항목, 누적 10만 건의 저장 결과를 정리했다.
+
 ## 다음 개발 순서 제안
 
-후속 후보는 조회 조건에 맞는 여러 페이지의 이력을 한 번에 선택하는 기능이다. 선택 전 대상 개수와 기존 선택에 추가되는 개수를 보여 주고, 일괄 선택을 취소해도 이전 선택은 유지하도록 설계한다. 필터 변경, 마지막 페이지, 도형이 없는 항목과 누적 10만 항목에서 선택 범위를 검산한다.
+후속 후보는 저장 전에 선택 이력 엑셀에 담길 회차별 항목 수와 변화 건수를 미리 확인하는 기능이다. 기존 회차 요약과 같은 기준으로 집계하고, 화면에 표시한 수와 실제 저장된 행을 대조한다.
 
 ## 운영 과제와 작업 원칙
 
