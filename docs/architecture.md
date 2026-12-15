@@ -33,3 +33,15 @@
 - 웹 공개 빌드에서 Chrome 회귀 시험 327건과 업로드 검사 3건을 통과했다. 별도 GPU 환경에서 로컬 Qwen의 필지 조건 해석과 전국 노드·링크 경로 해석 2건도 통과했다. 사용자의 원본 도로망과 학습 자료는 공개 파일에 넣지 않았다.
 - Java 시험 29건은 격리된 PostgreSQL 17과 PostGIS를 포함한다. 별도로 웹을 내장한 임시 JAR에서 좌표 변환, 필지 추출, 스냅 검수와 브리핑 등 24건이 통과했다. 이 실행에서는 공개판 전용 및 별도 GPU 시험 6건을 제외했다. 설치 파일은 새로 게시하지 않았다.
 - 교통 배치와 상태 확인은 Node 44건, Deno 2건을 통과했다. 격리된 DB에 스키마를 두 번 적용해 권한, 재적재와 롤백을 확인했다. 웹과 교통 배치의 npm 점검 결과는 검사 시점 기준 알려진 취약점 0건이다.
+
+## 게시 기록
+
+| 대상 | main | 확인 결과 |
+| --- | --- | --- |
+| Vue 작업실 | [fc35209](https://github.com/jsb3182/geo-workbench-web/commit/fc35209dddead4ad169c3a2dc9d1cc20b736afb8) | [웹 회귀 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/49661059449)과 [예비 사이트 게시](https://github.com/jsb3182/geo-workbench-web/actions/runs/49662733596) 성공 |
+| Java 서버 | [9fa6968](https://github.com/jsb3182/geo-workbench-backend/commit/9fa69685abe5e5b628ef01a503f820046e1f15d6) | [컨테이너·격리 PostGIS 검사와 이미지 게시](https://github.com/jsb3182/geo-workbench-backend/actions/runs/49661555530) 성공 |
+| 교통 DB와 배포 | [cda8357](https://github.com/jsb3182/geo-workbench-infra/commit/cda8357bf1283d55843365611c28f122ee963460) | [웹과 API 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49662794770)의 웹 검사, PostGIS 통합, 운영 게시 성공 |
+
+[운영 사이트](https://geo-workbench-33r.pages.dev/)와 [GitHub Pages 예비 사이트](https://jsb3182.github.io/geo-workbench-web/)의 `revision.txt`에서 웹 main 커밋을 대조했다. 게시 뒤 운영 주소 대상 58건, 예비 주소 대상 67건이 통과했다. 운영은 HTTPS 전환과 보안 헤더를 확인했다. 새 브라우저에서 로컬 서버 접속을 차단하고 브이월드 지도 수신, 예제 3D·2D 전환, 경계 오류 선택과 위치 브리핑을 확인했다. 이 과정에서 로컬 연결 시도와 페이지 예외는 없었다.
+
+운영 공개판은 기존 브라우저 연산과 Pages 함수 구성을 유지한다. Java 서버는 배포용 컨테이너 이미지까지 게시했다. 서울 DB 상태 함수의 기존 공개 주소에서 정상 응답을 확인했다. DB 스키마나 Supabase 함수 자체를 다시 배포하지 않았다.
