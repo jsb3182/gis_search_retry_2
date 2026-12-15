@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 15일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 15일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [3D 통학로와 실내지도](school-street.md)
 
-**33단계에서 남은 오류를 골라 검토하고 선택한 내역을 엑셀로 저장하는 기능을 추가했다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**34단계에서는 선택한 검토 필지와 연결된 오류를 QGIS에서 함께 확인할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -12,7 +12,7 @@
 |자료 추출|지도 영역·선택 필지·읍면동으로 조회하고 공개 웹에서 GeoPackage와 CSV를 내려받는다. Windows에서는 SHP ZIP도 지원한다.|공개 웹은 조회당 최대 1,000건이다. 브이월드 공용 키의 탭당 한도는 20회다.|
 |전국 3D|[거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 지점을 찍거나 검색하면 [통합건물 WFS](school-street.md#전국-자동-조회의-운영-범위)를 자동 조회한다. 건물을 확대하고 [통학로](school-street.md)를 그려 건물·학구·실내 도면·거리 사진을 살펴본다. [GeoServer 캐시](school-street.md#geoserver-건물-캐시)로 같은 구역을 다시 열 수 있다. [침수 실험](https://geo-workbench-33r.pages.dev/#flood)에서 가상 강우를 재생한다.|거리에서는 등록 높이를 우선하고 없으면 층수로 추정한다. 보행은 가상이며 안전 경로를 보장하지 않는다. 침수 실험을 재난 예보로 사용할 수 없다.|
 |엑셀·CSV|주소·지번·PNU로 검색한 필지 또는 불러온 도면과 연결한다. 성공·중복·미일치·실패별로 수정하고 재처리한다.|XLSX 첫 시트나 CSV 1만 행까지 지원한다. 같은 값으로 여러 경계가 나오면 직접 확인해야 한다.|
-|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 속성별 디졸브, 거리별 버퍼와 바깥 띠, 영향권 필지 추출과 교차 면적·비율 선별, 거리 구간별 통계와 필지 속성 교차 집계, 그룹별 원본 행 확인과 선택 저장, 여러 지목의 지도·엑셀 비교, 그룹별 경계 저장과 복원, 엑셀 대조와 오류 필지 이동, 수정본의 잔여·신규·해결 분류와 검토 표시, 선택·전체 엑셀 저장, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
+|스냅 검수|GeoJSON·SHP·SHP ZIP·GeoPackage 최대 8개 면 레이어의 비교, 두 레이어 교차·잘라내기·차집합, 속성별 디졸브, 거리별 버퍼와 바깥 띠, 영향권 필지 추출과 교차 면적·비율 선별, 거리 구간별 통계와 필지 속성 교차 집계, 그룹별 원본 행 확인과 선택 저장, 여러 지목의 지도·엑셀 비교, 그룹별 경계 저장과 복원, 엑셀 대조와 오류 필지 이동, 수정본의 잔여·신규·해결 분류와 검토 표시, 선택·전체 엑셀 저장, QGIS용 검토 필지와 미연결 오류 분리 저장, 선택 보정, 실행 취소, 재검사와 결과 저장을 지원한다.|2차원 면만 저장한다. SHP는 필드 대응표를 함께 제공한다. 파일을 추가·삭제하거나 좌표계를 바꾸기 전에 저장한다.|
 |서버·운영|서울 Supabase 비공개 PostgreSQL·PostGIS에 전국 교통 자료를 적재하고 검증본을 게시한다. 배포 후 GitHub 실행기에서 비로그인 접속과 HTTPS·보안 헤더를 검사한다.|교통은 배치 시점 자료다. 실시간 상황 또는 국내 업무 API 상시 공개와 구분한다.|
 |AI|한국어로 레이어 전체·현재 화면·반경과 면적 조건을 지정하고 필지 수, 합계·평균·최대 면적을 확인한다.|웹 기본 모드에서는 기기에서 계산한다. 선택형 로컬 Qwen은 필지 분석에 v0.5.0을, 경로에 v0.4.1을 사용한다. 일반 대화 정확도는 별도 검증이 필요하다.|
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-33단계까지 검증을 마쳤다. 34~35단계는 후속 제안이다.
+34단계까지 검증을 마쳤다. 35단계는 후속 제안이다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -169,14 +169,18 @@
 - [수정본 비교](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#group-review)에서 잔여·신규·확인 대상 중 필요한 오류만 골라 검토 완료나 보류를 표시한다. 검색 조건과 페이지를 바꿔도 선택을 유지한다.
 - [선택 엑셀](group-review.md)에 오류 상태와 검토 상태를 구분해 기록한다. 해결된 오류를 포함한 전후 전체 내역도 기존 방식으로 계속 저장할 수 있다.
 
+### 34단계 · 검토 필지와 오류를 QGIS로 전달하기 완료
+
+- [검토 필지 GeoPackage 저장](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#review-parcels)에서 연결된 필지마다 경계를 하나만 저장한다. 별도 표에는 같은 필지의 오류를 모두 기록하고, 도형이 없는 항목만 엑셀로 따로 내보낼 수 있다.
+- [사용법과 검증 기록](review-parcels.md)에 QGIS에서 관계를 확인하는 방법과 전체 경계·교차 부분의 면적 대조 결과를 정리했다.
+
 ## 다음 개발 순서 제안
 
 |단계|사용자가 할 수 있는 작업|완료 판단 기준|
 |---|---|---|
-|34 · QGIS에 검토 필지 전달|선택한 오류에 해당하는 도형을 GeoPackage로 내보내 QGIS에서 연다. 도형이 없는 항목은 엑셀에 따로 남긴다.|같은 필지의 여러 오류를 누락 없이 연결한다. 좌표계·면적·고유 필지 수를 QGIS로 대조하고 원본 속성값은 기본으로 제외한다.|
 |35 · 여러 수정본의 변화 추적|동일한 기준에 대해 1차·2차 이후 수정본을 비교하고 재발한 오류와 계속 남은 오류를 구분한다.|순서 변경과 중복으로 이력이 바뀌지 않는지 검증한다. 대용량 파일의 메모리와 처리 시간을 점검하고 브라우저에서 이력을 지울 수 있게 한다.|
 
-두 단계 모두 파일은 방문자 기기에서 처리한다. 실제 배포 전 합성 자료로 행 연결과 집계를 검산하고 외부 접속 및 보안 검사를 반복한다.
+35단계에서도 파일은 방문자 기기에서 처리한다. 실제 배포 전 합성 자료로 행 연결과 집계를 검산하고 외부 접속 및 보안 검사를 반복한다.
 
 ## 운영 과제와 작업 원칙
 
