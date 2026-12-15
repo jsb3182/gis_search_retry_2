@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 15일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 15일 기준 · [프로젝트 홈](../README.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [3D 통학로와 실내지도](school-street.md)
 
-**34단계에서는 선택한 검토 필지와 연결된 오류를 QGIS에서 함께 확인할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**35단계에서는 여러 수정본을 대조해 재발한 오류를 찾고 회차별 내역을 엑셀로 저장할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-34단계까지 검증을 마쳤다. 35단계는 후속 제안이다.
+35단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -174,13 +174,14 @@
 - [검토 필지 GeoPackage 저장](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#review-parcels)에서 연결된 필지마다 경계를 하나만 저장한다. 별도 표에는 같은 필지의 오류를 모두 기록하고, 도형이 없는 항목만 엑셀로 따로 내보낼 수 있다.
 - [사용법과 검증 기록](review-parcels.md)에 QGIS에서 관계를 확인하는 방법과 전체 경계·교차 부분의 면적 대조 결과를 정리했다.
 
+### 35단계 · 여러 수정본의 변화 추적 완료
+
+- [수정 이력](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#revision-history)에서 직전 회차와 비교해 지속·재발·신규·해결·확인 필요 항목을 구분한다. 처음 기준과 비교하는 표는 그대로 유지한다.
+- [검증 기록](revision-history.md)에 행 순서와 중복, 잘못된 엑셀, 대용량 파일, 한도와 이력 삭제 시험을 정리했다.
+
 ## 다음 개발 순서 제안
 
-|단계|사용자가 할 수 있는 작업|완료 판단 기준|
-|---|---|---|
-|35 · 여러 수정본의 변화 추적|동일한 기준에 대해 1차·2차 이후 수정본을 비교하고 재발한 오류와 계속 남은 오류를 구분한다.|순서 변경과 중복으로 이력이 바뀌지 않는지 검증한다. 대용량 파일의 메모리와 처리 시간을 점검하고 브라우저에서 이력을 지울 수 있게 한다.|
-
-35단계에서도 파일은 방문자 기기에서 처리한다. 실제 배포 전 합성 자료로 행 연결과 집계를 검산하고 외부 접속 및 보안 검사를 반복한다.
+후속 후보는 여러 회차에 걸쳐 같은 필지의 오류만 모아 보는 기능이다. 예를 들어 원본 3행을 선택하면 1차 해결과 2차 재발을 한 목록에서 확인한다. 기존의 회차별 보기와 집계가 일치하는지 검사하고, 도형이 없는 오류도 따로 확인할 수 있게 한다. 원본 파일과 대조 내역은 계속 방문자 기기에서 처리한다.
 
 ## 운영 과제와 작업 원칙
 
