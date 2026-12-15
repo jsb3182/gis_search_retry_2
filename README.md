@@ -16,6 +16,10 @@
 
 각 문서에서 해당 작업 도구를 열 수 있다. 작업 중에는 상단의 **GIS 사용법**을 누르면 새 탭에 문서가 열려 현재 파일과 지도를 유지한다.
 
+## 통합건물 캐시로 같은 지역 다시 보기
+
+국내 PC에서 [GeoServer 캐시](https://github.com/jsb3182/geo-workbench-infra/blob/main/docs/building-cache.md)를 만들면 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 건물 배치와 입체 건물을 반복해서 볼 수 있습니다. 파일은 서버로 업로드하지 않습니다. [사용법과 실측 결과](docs/school-street.md#geoserver-건물-캐시)
+
 ## 3D 거리에서 통학로 살펴보기
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 건물을 불러오세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
