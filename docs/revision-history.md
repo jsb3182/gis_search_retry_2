@@ -1,6 +1,6 @@
 # 35단계 · 여러 수정본에서 재발한 오류 찾기
 
-[스냅 검수](https://geo-workbench-33r.pages.dev/#snap) · [화면 안내](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#revision-history) · [처음 기준과의 비교](group-changes.md) · [검토 필지 저장](review-parcels.md)
+[스냅 검수](https://geo-workbench-33r.pages.dev/#snap) · [화면 안내](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#revision-history) · [처음 기준과의 비교](group-changes.md) · [검토 필지 저장](review-parcels.md) · [36단계 필지별 조회](parcel-history.md)
 
 ## 두 비교 화면 사용하기
 
