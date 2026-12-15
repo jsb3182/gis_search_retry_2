@@ -4,7 +4,7 @@
 
 **[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.2/GeoWorkbench-0.2.2.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)
 
-[프론트엔드 소스](https://github.com/jsb3182/geo-workbench-web/tree/main/src) · [백엔드 소스](https://github.com/jsb3182/geo-workbench-backend/tree/main/src/main/java/kr/workbench) · [공개 API 함수](https://github.com/jsb3182/geo-workbench-infra/tree/main/functions)
+[화면·디자인·Java·DB 파일 안내](docs/architecture.md) · [프론트엔드 소스](https://github.com/jsb3182/geo-workbench-web/tree/main/src) · [백엔드 소스](https://github.com/jsb3182/geo-workbench-backend/tree/main/src/main/java/kr/workbench) · [공개 API 함수](https://github.com/jsb3182/geo-workbench-infra/tree/main/functions)
 
 [진행 현황과 개발 계획](docs/roadmap.md) · [3D 침수 비교와 QGIS 검증](docs/flood-comparison.md) · [12월 14일 QGIS 공유 검토](docs/map-sharing.md) · [12월 13일 작업일지](docs/worklog-2026-12-13.md)
 
