@@ -1,6 +1,6 @@
 # 36단계 · 필지별 오류 이력 조회
 
-[스냅 검수](https://geo-workbench-33r.pages.dev/#snap) · [공개 사용법](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#parcel-history) · [35단계 수정 이력과 판정 기준](revision-history.md)
+[스냅 검수](https://geo-workbench-33r.pages.dev/#snap) · [공개 사용법](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#parcel-history) · [35단계 수정 이력과 판정 기준](revision-history.md) · [37단계 선택 이력 저장](selected-history.md)
 
 ## 원본 3행이 다시 잘못된 시점 찾기
 
