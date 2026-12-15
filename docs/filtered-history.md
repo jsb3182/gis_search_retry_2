@@ -38,3 +38,10 @@
 | 직전 일괄 선택 취소 | 2개 | 10행 |
 
 선택이 끝난 뒤 내려받은 엑셀의 상세 행에 수식과 시험용 비공개 속성이 없었다. 이 검증은 외부 요청을 차단한 합성 자료로 진행했다.
+
+## 공개 배포 확인
+
+- [웹 기능 브랜치 검사](https://github.com/jsb3182/geo-workbench-web/actions/runs/49670305805) 뒤 [웹 main 7635130](https://github.com/jsb3182/geo-workbench-web/commit/76351303aedf558ca15f09217989e3ec55001f24)으로 병합했다. 공개 빌드 회귀 시험은 로컬과 GitHub에서 각각 330건이 통과했다. 공개 시험에서 제외하는 로컬 Qwen 두 건은 별도 GPU 환경에서 통과했다.
+- [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49672665136)의 웹·PostGIS·게시 검사가 통과했다. [운영 지도](https://geo-workbench-33r.pages.dev/#snap)와 [예비 사이트](https://jsb3182.github.io/geo-workbench-web/#snap)의 게시 커밋이 동일하다. 배포 후 운영 주소에서 59건, 예비 주소에서 68건을 확인했다. 두 사이트에서 여러 페이지 선택·취소와 서식이 잘못된 엑셀 재시도, 선택 파일의 행 범위를 검사했다.
+- 운영 지도에 비로그인으로 접속해 HTTPS 전환과 응답 보안 헤더를 검사했다. 개인 PC 연결을 차단한 새 Chrome에서 브이월드 타일 수신, 예제 3D·2D 전환, 검수와 브리핑을 확인했다. 서울 DB 상태 함수도 정상 응답했다.
+- 변경분에서 인증 정보 패턴을 검사했다. 웹 npm 의존성 검사에서 알려진 취약점은 0건이었다. Hallmark 검사에서 실패는 없었고 기존 경고 33건과 제작자 페이지 제목 강조 권고 1건은 그대로다.
