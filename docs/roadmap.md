@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 16일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 16일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [3D 통학로와 실내지도](school-street.md)
 
-**39단계에서는 선택한 필지 이력의 회차별 기록 항목 수와 변화 건수를 엑셀 저장 전에 확인할 수 있다.** [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**40단계에서는 선택한 필지 이력의 회차별 변화 유형을 펼쳐 볼 수 있다.** [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-39단계까지의 작업과 단계별 검증 기록을 정리했다.
+40단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -199,9 +199,15 @@
 - [엑셀 미리보기](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#history-preview)에서 조회 조건 밖의 선택과 빈 회차까지 포함해 회차별 기록 항목 수와 변화 건수를 확인한다.
 - [저장본과의 검산](history-preview.md)에 선택 변경, 누적 10만 건과 키보드 확인 결과를 정리했다.
 
+### 40단계 · 회차별 변화 상세와 공개 게시판
+
+- [회차 상세](history-detail.md)에서 변화 유형과 합계를 확인한다. 선택 변경을 반영하고 엑셀과 대조한다.
+- 작업실 게시판은 현재 안내 공지를 읽고 검색할 수 있다. 전용 DB와 게시판 서버의 연결이 남아 있다. 일반 글의 본인 수정과 운영자 전용 공지 작성·수정은 격리 환경에서 검증했다.
+- 교통 수집 시 누락과 갱신 시점을 확인하고 서울 PostGIS의 변경 내용만 반영한다. 공개 조회는 수집본의 변경 여부를 확인한다.
+
 ## 다음 개발 순서 제안
 
-후속 후보는 미리보기에서 한 회차를 펼쳐 지속·재발·신규·해결·확인 필요의 건수를 확인하는 기능이다. 다섯 유형의 합이 변화 건수와 같고 저장된 회차 요약의 나머지 열과 일치하는지 검산한다.
+41단계 후보는 회차별 변화 유형을 눌러 해당 필지 목록을 확인하고 지도에서 찾는 기능이다. 돌아왔을 때 기존 선택과 조회 조건이 보존되는지 검산한다.
 
 ## 운영 과제와 작업 원칙
 
