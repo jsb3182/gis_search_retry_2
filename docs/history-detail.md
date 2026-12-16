@@ -33,3 +33,10 @@
 - 2026년 12월 16일 국내 수집에서 167개를 확인했다. 오류·한도 보류는 0건이었다. 해당 수집본을 메모리 DB에 복원해 같은 시간 구간을 다시 계산했을 때 외부 요청은 0건이었다.
 - 격리된 PostgreSQL과 Node 시험 65건에서 게시판 초기화, 공지 보존, 글별 권한, 동시 수정 충돌, 도배 제한을 확인했다. 운영 DB에 쓰기 시험용 글은 게시하지 않았다.
 - 웹은 로컬 공개판 346건과 오프라인 모델 2건을 따로 실행해 모두 통과했다. [웹 기능 브랜치 검사](https://github.com/jsb3182/geo-workbench-web/actions/runs/49692934428)와 [PostGIS 통합 검사](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49692895485)는 각 기능 브랜치의 커밋에서 수행한다.
+
+## 2026년 12월 16일 공개 배포 기록
+
+- [웹 main 8881117](https://github.com/jsb3182/geo-workbench-web/commit/8881117ad6513b8fae62d8766c1e700399a36eb8)과 [인프라 main 357c744](https://github.com/jsb3182/geo-workbench-infra/commit/357c744c9305936b5adbf3a652730c99f2b0c71c)을 병합했다. 초기 브라우저 시험에서 게시판 창이 닫힌 후에도 주소에 #board가 남는 시차를 확인했다. 닫기·Esc의 주소와 포커스 처리를 한 번에 수행하도록 수정하고 5회 반복 시험과 최신 전체 검사를 통과했다.
+- [운영 웹·API 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49694653803)에서 국내 수집본 167개를 서울 PostGIS에 반영했다. 이번에는 167개 본문이 변경됐고 재조회한 공간점은 11,963개였다. 소통과 돌발 정보는 한국 시각 10시 수집본으로 두 번째 요청에서 본문 전송 없이 304로 응답했다.
+- [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/49694616459) 76건, 운영 사이트 67건이 통과했다. 별도 비로그인 방문자 검사에서 운영 지도·입체 전환·경계 검수·브리핑·공지 읽기를 확인했고, localhost 요청과 페이지 오류는 없었다. HTTPS 전환과 보안 응답 헤더도 확인했다.
+- 게시판의 실제 동작 범위는 **안내 공지 두 건 열람과 검색**이다. 일반 글과 운영자 공지의 작성·수정은 브라우저 모의 응답과 격리된 DB에서 검증했다. 운영 DB 적용 및 서버 설정 연결 전에는 글을 저장하지 않는다. [연결과 운영 절차](https://github.com/jsb3182/geo-workbench-infra/blob/main/docs/board.md)를 참조한다.
