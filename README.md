@@ -30,7 +30,7 @@
 
 ## 40단계 · 회차별 변화 상세와 게시판
 
-[필지 이력의 변화 건수](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#history-detail)를 눌러 다섯 유형의 건수와 합계를 대조한다. 상단 [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지를 읽고 질문과 제안을 검색할 수 있다. 교통은 수집 주기가 지났거나 빠진 자료를 확인하고 서울 PostGIS에 변경분만 반영한다. [사용법과 검증 기록](docs/history-detail.md)
+[필지 이력의 변화 건수](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#history-detail)를 눌러 다섯 유형의 건수와 합계를 대조한다. 상단 [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지를 읽고 질문과 제안을 검색하거나 새 글을 쓸 수 있다. 일반 글은 작성한 브라우저에서 수정한다. 교통은 수집 주기가 지났거나 빠진 자료를 확인하고 서울 PostGIS에 변경분만 반영한다. [사용법과 검증 기록](docs/history-detail.md)
 
 ## 39단계 · 선택 이력 엑셀 미리보기
 
