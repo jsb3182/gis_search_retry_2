@@ -28,6 +28,10 @@
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 원하는 결과를 선택하세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
 
+## 40단계 · 회차별 변화 상세와 게시판
+
+[필지 이력의 변화 건수](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#history-detail)를 눌러 다섯 유형의 건수와 합계를 대조한다. 상단 [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지를 읽고 질문과 제안을 검색할 수 있다. 교통은 수집 주기가 지났거나 빠진 자료를 확인하고 서울 PostGIS에 변경분만 반영한다. [사용법과 검증 기록](docs/history-detail.md)
+
 ## 39단계 · 선택 이력 엑셀 미리보기
 
 [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)의 **수정 이력 → 필지별 보기**에서 항목을 고르고 **엑셀 미리보기**를 펼친다. 저장 전에 회차별 기록 항목 수와 변화 건수를 확인할 수 있다. [표 읽는 법과 검산 기록](docs/history-preview.md)
