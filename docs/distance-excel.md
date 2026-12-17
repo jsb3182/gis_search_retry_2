@@ -2,6 +2,8 @@
 
 [지오코딩 단건 조회](https://geo-workbench-33r.pages.dev/#geocoding)와 [공간분석 대화](https://geo-workbench-33r.pages.dev/#chat)에서 출발지 한 곳과 최대 아홉 목적지의 비교 결과를 엑셀로 내려받는다.
 
+저장한 두 시트의 누락과 중복을 확인하려면 [거리표 엑셀 검수](distance-review.md)를 이용한다.
+
 ## 저장 방법
 
 1. [관심 장소 비교](place-compare.md)에서 출발지를 지정하고 [거리 비교표](place-distances.md)를 연다.
