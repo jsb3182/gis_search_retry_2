@@ -19,9 +19,18 @@
 - 이번에 로컬 GPU에서 두 어댑터를 번갈아 불렀다. 서울역에서 용산역, 부산역에서 해운대역, 현재 화면 필지 수, 지도 중심 반경 500m에 걸치는 필지 면적 합계의 도구 인자가 모두 예상과 일치했다. 전체 학습 평가를 반복한 결과와 구분한다.
 - 최신 웹 빌드와 [추론기](https://github.com/jsb3182/geo-workbench-ai/blob/main/route_chat.py)를 이 PC에서만 연결해 [필지 집계](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/parcel-dialog.spec.ts)와 [전국 표준노드링크 경로 분석](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/route-llm.spec.ts) 통합 시험 두 개가 통과했다. 전국망은 기존 DBF 두 개를 메모리에서 읽었다. 시험 후 서버를 종료했다.
 
-## OpenMausBot 활용 제안
+## aichactbot 브랜치에서 구현한 연결
 
-[OpenMausBot](https://github.com/milind-soni/OpenMausBot)은 여러 AI 에이전트와 도구를 연결하는 Electron 앱이다. 개인 PC에서 기존 GIS 기능을 호출하는 보조 화면으로 활용할 수 있다. 이번에는 코드와 인터페이스를 검토했고 제품 설치나 계정 연결은 진행하지 않았다.
+[AI 브랜치](https://github.com/jsb3182/geo-workbench-ai/tree/aichactbot)에서 [표준 입출력 MCP 서버](https://github.com/jsb3182/geo-workbench-ai/blob/d74e00ba9aa8e8318a719d2710f080d2b0c6cfe8/workbench_mcp.py)와 [조건 검증](https://github.com/jsb3182/geo-workbench-ai/blob/d74e00ba9aa8e8318a719d2710f080d2b0c6cfe8/gis_conditions.py)을 추가했다. [설정 생성과 등록 안내](https://github.com/jsb3182/geo-workbench-ai/blob/aichactbot/OPENMAUSBOT.md)에 따라 실행한다. PC별 절대 경로를 포함한 가져오기 JSON은 Git에서 제외했다.
+
+- `gis_route_conditions`는 경로용 v0.4.1, `gis_parcel_conditions`는 필지용 v0.5.0을 사용한다. 지명은 질문에서 차지하는 문자 범위로 돌려주고 면적과 반경은 원문에 근거가 있는지 확인한다.
+- 실제 거리·면적을 구하거나 공개 웹의 현재 지도를 직접 조작하는 도구는 포함하지 않았다. 도구 결과는 실행 전 사용자가 확인할 조건이다.
+- AI 단위 시험 62개를 통과했다. OpenMausBot의 ChatMcpClient 통신 클래스를 분리한 시험과 별도 PowerShell 시험에서 같은 네 질문의 어댑터와 인자가 모두 일치했다. Windows에서 첫 추론이 멈춘 원인을 확인해 표준 입력 대기 전에 NumPy를 먼저 초기화했다. 수정 후 도구 확인에 53ms, 모델을 불러온 첫 응답까지 약 77초, 이후 같은 프로세스의 응답은 건당 약 2~3초가 걸렸다.
+- 시험 중 선택적 PyTorch C++ 확장의 버전 경고가 있었으며 패키지는 변경하지 않았다. 데스크톱 앱에 로그인하거나 실제 봇 권한을 부여하는 작업은 이 검증에서 제외했다. 공개 웹과 기존 HTTP 추론 서버의 설정도 변경하지 않았다.
+
+## 최초 연계 검토
+
+[OpenMausBot](https://github.com/milind-soni/OpenMausBot)은 여러 AI 에이전트와 도구를 연결하는 Electron 앱이다. 개인 PC에서 기존 GIS 기능을 호출하는 보조 화면으로 활용할 수 있다. 다음은 구현 전에 검토한 적용 범위다.
 
 1. **현재 연결 방식** — 기존 GIS 추론기는 질문 한 개를 받고 검증된 조건을 반환한다. OpenMausBot의 [모델 공급자 규격](https://github.com/milind-soni/OpenMausBot/blob/main/apps/docs/content/docs/providers/model-providers.mdx)과 [도구 서버 규격](https://github.com/milind-soni/OpenMausBot/blob/main/docs/custom-mcp-servers.md)에 맞추려면 별도 연결 프로그램이 필요하다.
 2. **개인 PC 실험** — 표준 입출력으로 통신하는 로컬 MCP 서버를 만들어 경로 조건과 필지 조건을 읽는 도구 두 개부터 시험한다. 전용 봇과 로컬 모델만 허용하고 임의 명령 실행·파일 쓰기·외부 전송을 차단한다. 기존 웹의 출처 제한은 그대로 둔다. [사용 분석 설정](https://github.com/milind-soni/OpenMausBot/blob/main/docs/analytics.md)과 모델 제공자에게 보내는 요청은 각각 확인한다.
