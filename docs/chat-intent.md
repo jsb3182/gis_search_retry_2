@@ -32,3 +32,10 @@
 - 로컬 챗봇 시험 30건과 모바일 새 방문자 시험을 통과했다. 실제 GPU에서 [두 MCP 도구](https://github.com/jsb3182/geo-workbench-ai/commit/266ee368f1c7e77d92c36e135cbbbfcf0bd4be9b) 질문 4건과 AI 단위 시험 62건을 통과했다. PyTorch 선택 확장 버전 경고가 있었으며, OpenMausBot 데스크톱 앱 전체나 모델 제공자 계정은 시험 범위에 포함하지 않았다.
 - 최종 웹 빌드에서도 이 PC의 Qwen과 경로·필지 어댑터를 연결해 Chrome 통합 시험 2건을 별도 실행했다. 도로망 조회와 필지 개수 대조가 통과했다.
 - 의존성 검사에서 알려진 취약점이 보고되지 않았다. 공개 파일 검사와 민감 문자열 검사, 웹 변경분의 추가 전송·영구 저장·HTML 삽입 경로 검토를 수행했다.
+
+## 2026년 12월 17일 배포 확인
+
+- [웹 main](https://github.com/jsb3182/geo-workbench-web/commit/e26f5e32d989fd80e31e45016e2cdd00daac8c79)과 [AI main](https://github.com/jsb3182/geo-workbench-ai/commit/266ee368f1c7e77d92c36e135cbbbfcf0bd4be9b)에 각각 병합했다. 로컬 모델과 개인 설정은 올리지 않았다. 웹은 설치 없이 이용할 수 있다.
+- [첫 전체 시험의 실패](https://github.com/jsb3182/geo-workbench-web/actions/runs/49986263403)는 기존 주소 검색 시험이 챗봇의 새 체크박스까지 찾으면서 발생했다. 장소와 주소 입력란의 접근성 이름을 지정했다. 검색 결과·필지 번호 검증은 유지했다. [최종 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/49988559160)과 [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49990481490)에서 각각 434건 통과, PC GPU 전용 2건은 로컬에서 통과했다.
+- [합성 지도 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/49990451057) 게시 후 12건, [공개 웹](https://geo-workbench-33r.pages.dev/#chat) 게시 후 18건이 통과했다. 양쪽 게시 버전이 웹 main과 일치했다. 서울 PostGIS 연동과 재적재, HTTPS 전환과 헤더, 비로그인 접속, 게시판 DB·권한·쿠키 격리 검사도 통과했다.
+- 공개 웹에서 도구의 정상 응답 예시를 붙여 넣고 확인한 뒤 실제 공개 도로망으로 서울역에서 용산역까지 도로 최단거리 4.05 km를 구했다. 이어서 직선거리 2.82 km를 확인했다. 서울역 교통은 서울 도심 코드로 한 번 요청했고 방문자 PC의 로컬 서버 요청은 없었다. 이 수치는 당시 공개 자료를 기준으로 한 분석 결과다.
