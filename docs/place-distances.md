@@ -26,3 +26,12 @@
 - [도로망 탐색](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/roads/publicGraph.ts)은 같은 출발 노드에서 여러 목적지를 한 번에 탐색한다. 각 위치의 가까운 노드 최대 12개를 후보로 잡고, 가장 가까운 노드에서 연결되지 않을 때만 제한된 범위 안의 대체 후보를 검토한다. 선택한 노드 쌍 사이의 최단거리이며 모든 출입구를 탐색한 결과는 아니다.
 - [공유 워커](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/roads/roadClient.ts)가 거리표와 두 지점 분석의 도로망을 재사용한다. 계산을 취소하거나 전체 도로망 검증에 실패하면 워커를 종료하므로 재시도 시 다시 받을 수 있다. 개별 도착지의 연결 실패는 다른 행에 영향을 주지 않는다.
 - 합성 자료로 [다중 경로 계산](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/public-distances.spec.ts), [워커 취소와 재시도](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/road-client.spec.ts), [경로 표시](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/distance-overlay.spec.ts), [정렬·지도·모바일 화면](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/place-distances.spec.ts)을 시험한다.
+
+## 2026년 12월 17일 배포와 검증
+
+- [기능 브랜치 검증](https://github.com/jsb3182/geo-workbench-web/actions/runs/50059220502) 후 [웹 main](https://github.com/jsb3182/geo-workbench-web/commit/a3763d5a1e3e524a208f37f57406ea1867b7e149)에 병합했다. 기능 브랜치와 [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50061949236)에서 각각 Chrome 시험 500건이 통과했다. 제외된 로컬 GPU 전용 2건은 PC에서 통과했다. PyTorch 버전 차이로 선택형 C++ 확장은 로드되지 않았다.
+- 로컬 관련 시험 112건, [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50061915413) 게시 후 62건, 운영 게시 후 16건이 통과했다. 데모와 운영의 게시 버전이 모두 웹 main과 일치했다.
+- 운영 도로망 파일 3개를 사용해 로컬 빌드에서 한 출발지와 9개 목적지를 확인했다. 도로 경로 8건과 미연결 1건을 구분했다. 데스크톱 너비에서 모바일 너비로 바꾸면 두 마커가 지도 범위를 벗어나는 문제를 고치고 320px에서도 두 지점과 경로가 보이는지 재검사했다.
+- 실제 운영 도메인에서 서울역을 검색하고 용산역·서울시청·강남역·제주국제공항 검색 결과를 담았다. 목적지 4곳의 표시 직선거리를 별도 구면 계산과 대조해 반올림 차이가 각각 6m 미만인지 확인했다. 도로 경로 3건과 미연결 1건을 구분했고 도로 거리의 오름·내림차순 모두 미연결 장소가 끝에 남았다.
+- 정렬 후 지도 마커 번호가 선택한 행과 일치했다. 목적지를 지정해 챗봇에서 다시 계산한 도로 거리와 표의 표시값 차이는 1m 미만이었다. 비교표에서 챗봇까지 도로망 목록 조회는 1회였고 장소 재검색이나 PC의 로컬 서버 요청은 없었다.
+- 알려진 웹 의존성 취약점은 0건이었다. 공개 도로망 파일 요청의 동일 출처 제한과 해시 검증, PostGIS 역할·재적재, 비로그인 외부 접근, HTTPS 전환과 응답 헤더, 게시판 DB 및 방문자 쿠키 분리를 확인했다. 실제 응답·좌표·인증 정보는 Git에서 제외했다.
