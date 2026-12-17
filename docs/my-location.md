@@ -23,3 +23,10 @@
 - [브라우저 시험](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/device-location.spec.ts)에서 가상 위치를 사용해 요청 전 동작, 허용·거절·시간 초과·미지원, 취소와 늦은 응답, 새로고침, 다시 조회, 320px 화면, 표시점 삭제와 챗봇 확인 단계를 점검했다.
 - [3D 시험](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/street-nation.spec.ts)은 합성 브이월드 환경에서 2D와 3D를 오가며 검색 핀과 기기 위치를 구별해 확인한다. 실제 개인 위치나 기기의 GPS 정확도는 측정하지 않았다.
 - [인프라 시험](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49995031504)에서 권한과 데이터베이스 연동을 확인했다. 위치 정책 검사에서는 누락, 중복, 전체 차단, 외부 허용을 거부한다.
+
+## 2026년 12월 17일 운영 배포
+
+- [웹 main](https://github.com/jsb3182/geo-workbench-web/commit/cf18d4ed0b21103a10948635871b378d454e03ec)과 [인프라 main](https://github.com/jsb3182/geo-workbench-infra/commit/fe56239323507114009b48aabea57e028b3efcf9)에 병합했다. [기능 브랜치 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/49995386020)과 [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/49997822994)에서 각각 444건이 통과했다. 로컬 GPU 전용 시험 2건은 PC에서 통과했다.
+- 검증한 웹 버전과 게시 버전이 일치했다. [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/49997777915) 게시 후 시험 13건, 운영 도메인에서 재실행한 시험 16건이 통과했다. 사용자의 브라우저 설정을 바꾸지 않고 분리된 Chrome 환경에서 가상 좌표만 사용했다.
+- 운영 도메인의 첫 시험에서 내 위치 버튼을 한 번 찾지 못했다. 정확한 원인은 확인되지 않았다. 이후 홈페이지 요청 9건은 모두 같은 새 자바스크립트 파일과 위치 권한 정책을 반환했다. 별도 브라우저 세션 5개에서 조회 취소·늦은 응답·새로고침을 반복해 모두 통과했다.
+- HTTPS 전환, 공개 문서, 실제 위치 권한 제한, 게시판 권한과 쿠키 격리를 확인했다. 웹 의존성 검사에서 알려진 취약점이 보고되지 않았다.
