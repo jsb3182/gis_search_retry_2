@@ -2,6 +2,8 @@
 
 [단건 조회](https://geo-workbench-33r.pages.dev/guides/geocoding/#place-pages)와 [공간분석 대화](https://geo-workbench-33r.pages.dev/guides/chat/#place-pages)에서 같은 이름의 장소를 찾는다. 처음 열리는 [장소 선택창](place-choice.md)에서 지역과 페이지를 바꾼다.
 
+여러 페이지에서 위치를 함께 보려면 [51단계 관심 장소 비교](place-compare.md)를 사용한다.
+
 ## 중앙역 찾기
 
 1. 작업실에서 **지오코딩 → 단건 조회 → 장소명**으로 ‘중앙역’을 검색한다. 챗봇에서는 ‘중앙역에서 서울역까지 직선거리’라고 묻는다.
