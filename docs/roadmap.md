@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 17일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [41단계 유형별 필지 찾기](history-parcels.md) · [42단계 전체 지도 보기](history-extent.md) · [43단계 변화 목록 저장](history-export.md) · [44단계 저장 파일 검수](history-file-check.md) · [45단계 차이 사유별 조회](history-differences.md) · [46단계 검수 프로젝트](snap-project.md) · [47단계 일괄 조회 재개](batch-resume.md) · [챗봇 모델 확인](chat-model-check.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 17일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [41단계 유형별 필지 찾기](history-parcels.md) · [42단계 전체 지도 보기](history-extent.md) · [43단계 변화 목록 저장](history-export.md) · [44단계 저장 파일 검수](history-file-check.md) · [45단계 차이 사유별 조회](history-differences.md) · [46단계 검수 프로젝트](snap-project.md) · [47단계 일괄 조회 재개](batch-resume.md) · [48단계 한국어 공간분석 대화](chat-intent.md) · [챗봇 모델 확인](chat-model-check.md) · [3D 통학로와 실내지도](school-street.md)
 
-**47단계에서는 일괄 주소·필지 조회를 중단하고 같은 탭에서 남은 행부터 재개한다.** [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색하고 질문·제안을 작성하거나 수정한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**48단계에서는 공간분석 챗봇에서 두 장소의 거리를 비교하고 필지 조건을 이어서 질문한다.** [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색하고 질문·제안을 작성하거나 수정한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-47단계까지의 작업과 단계별 검증 기록을 정리했다.
+48단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -238,11 +238,13 @@
 
 [파일 일괄](batch-resume.md)에서 브이월드 공용 키로 일괄 조회할 수 있는 남은 횟수를 표시한다. 사용자가 중단하거나 일괄 한도에 도달하면 남은 행부터 재개한다. [로컬 챗봇의 파인튜닝과 공개 웹의 분석 방식](chat-model-check.md)도 확인했다.
 
+### 48단계 · 한국어 공간분석 대화와 분석 전 조건 확인
+
+[공간분석 대화](chat-intent.md)에서 말투와 단위를 해석하고 거리 기준·반경·필지 통계를 이어서 바꾼다. 위치와 조건을 확인하고 원문을 수정할 수 있다. 선택형 [OpenMausBot 연결](chat-model-check.md)은 원래 질문과 조건을 대조한 뒤 사용자 확인을 거친다.
+
 ## 다음 개발 순서 제안
 
-48단계 후보는 공개 웹에서 한국어 질문을 분석한 뒤 대상 레이어, 위치, 거리, 집계 방식과 실행할 도구를 한 번에 확인하고 틀린 조건만 고쳐 다시 실행하는 기능이다. 현재 필지 조건 미리보기부터 경로·거리·교통까지 확장한다. 외부 모델 연결 없이 합성 질문으로 잘못된 도구 선택과 조건 누락을 먼저 측정한다.
-
-개인 PC에서는 별도 실험으로 OpenMausBot에 읽기 전용 GIS 도구를 연결할 수 있다. 외부 서비스에 주소나 원본 도형을 보내지 않는지 검증하기 전에 공개 웹에 연결하지 않는다.
+49단계 후보는 여러 장소가 검색된 경우 시군구·도로명과 지도를 함께 확인해 기준점을 고르는 기능이다. 서로 다른 지역의 동명 장소, 취소, 반환 결과 없음, 응답 지연을 함께 검증한다. 현재 장소명 검색은 브이월드의 첫 결과를 사용하므로 행정구역을 포함해 입력하고 지명을 확인한다.
 
 ## 운영 과제와 작업 원칙
 

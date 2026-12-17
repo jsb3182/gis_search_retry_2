@@ -28,6 +28,12 @@
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 원하는 결과를 선택하세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
 
+## 48단계 · 한국어로 이어서 공간분석하기
+
+[공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)에서 “서울역이랑 용산역 얼마나 떨어져 있어?”라고 입력하고 거리 방식을 고르세요. 이어서 “반대로 차로 가면요?”라고 물어볼 수 있습니다. 필지 집계는 “전체 1천㎡ 이상 필지는 몇 개야?” 다음에 “그럼 평균은요?”처럼 같은 조건을 이어서 사용합니다.
+
+[사용법과 검증 기록](docs/chat-intent.md) · [선택형 OpenMausBot 도구 연결](https://github.com/jsb3182/geo-workbench-ai/blob/main/OPENMAUSBOT.md) · [학습 모델과 실제 연결 시험](docs/chat-model-check.md)
+
 ## 47단계 · 중단한 주소와 필지 조회 이어가기
 
 [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서 대량 지오코딩이나 PNU 필지 조회를 중단하면 완료한 행을 먼저 저장할 수 있습니다. 공용 키 잔여 횟수가 없으면 개인 키를 적용하고 전송에 다시 동의해 남은 행부터 조회하세요. [사용법과 검증 기록](docs/batch-resume.md) · [챗봇 파인튜닝 확인과 OpenMausBot 연계 검토](docs/chat-model-check.md)
