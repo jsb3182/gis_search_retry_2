@@ -2,6 +2,8 @@
 
 [단건 조회](https://geo-workbench-33r.pages.dev/#geocoding) 또는 [공간분석 대화](https://geo-workbench-33r.pages.dev/#chat)에서 [거리 비교표로 저장한 엑셀](distance-excel.md)을 다시 열 수 있다. 장소를 다시 검색하거나 지도에서 출발지를 먼저 선택할 필요가 없다.
 
+좌표 포함 파일이 검수를 통과하면 [관심 장소와 출발지를 복원해 도로 거리 다시 계산하기](distance-restore.md)로 이어갈 수 있다.
+
 ## 검수하는 방법
 
 1. **거리표 엑셀 검수 → 엑셀 선택**을 누르고 XLSX 한 개를 연다. ‘거리 비교’와 ‘비교 기준’ 시트가 모두 필요하다. 용량은 최대 1MB다.

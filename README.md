@@ -28,6 +28,10 @@
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 원하는 결과를 선택하세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
 
+## 55단계 · 관심 장소 복원과 저장 거리 비교
+
+[단건 조회](https://geo-workbench-33r.pages.dev/#geocoding) 또는 [공간분석 대화](https://geo-workbench-33r.pages.dev/#chat)에서 좌표 포함 거리표를 검수한 뒤 **관심 장소 복원 → 재계산 비교**를 누른다. 저장한 도로 거리와 이번 계산값의 차이, 연결 상태 변화를 확인한다. [사용법과 주의점](docs/distance-restore.md)
+
 ## 54단계 · 저장한 거리표 엑셀 검수
 
 [단건 조회](https://geo-workbench-33r.pages.dev/#geocoding)와 [공간분석 대화](https://geo-workbench-33r.pages.dev/#chat)에서 **거리표 엑셀 검수**를 연다. 누락·중복과 건수 차이를 확인하고, 좌표가 있는 정상 파일은 지도에서 장소를 찾는다. [검수 방법과 지원 범위](docs/distance-review.md)
