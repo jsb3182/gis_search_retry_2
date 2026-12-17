@@ -1,8 +1,8 @@
 # 지오 워크벤치 진행 현황과 개발 계획
 
-2026년 12월 17일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [41단계 유형별 필지 찾기](history-parcels.md) · [42단계 전체 지도 보기](history-extent.md) · [43단계 변화 목록 저장](history-export.md) · [44단계 저장 파일 검수](history-file-check.md) · [3D 통학로와 실내지도](school-street.md)
+2026년 12월 17일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [41단계 유형별 필지 찾기](history-parcels.md) · [42단계 전체 지도 보기](history-extent.md) · [43단계 변화 목록 저장](history-export.md) · [44단계 저장 파일 검수](history-file-check.md) · [45단계 차이 사유별 조회](history-differences.md) · [3D 통학로와 실내지도](school-street.md)
 
-**44단계에서는 저장한 GeoPackage와 엑셀을 다시 열어 선택한 변화 목록과 자동 대조한다.** [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색하고 질문·제안을 작성하거나 수정한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
+**45단계에서는 저장 파일의 검수 차이를 사유별로 조회하고 해당 필지로 이동하거나 차이 엑셀을 저장한다.** [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색하고 질문·제안을 작성하거나 수정한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
 ## 지금 가능한 작업
 
@@ -24,7 +24,7 @@
 
 ## 완료한 작업과 다음 단계
 
-44단계까지의 작업과 단계별 검증 기록을 정리했다.
+45단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -225,9 +225,14 @@
 - [저장 파일 검수](history-file-check.md)로 GeoPackage 및 엑셀 요약·상세를 각각 현재 선택한 목록과 대조한다.
 - 누락·중복·건수 불일치와 다른 회차 또는 유형의 항목을 찾는다. 선택 범위를 바꾸면 결과를 지운다.
 
+### 45단계 · 검수 차이 사유별 조회와 지도 이동
+
+- [차이 사유별 조회](history-differences.md)에서 전체 검수 판정을 유지하며 선택한 사유의 항목을 확인한다.
+- 원본 연결을 검증한 필지로 이동하고, 필터에 해당하는 전체 페이지의 차이를 엑셀로 저장한다.
+
 ## 다음 개발 순서 제안
 
-45단계 후보는 검수 결과를 사유별로 걸러 보고, 해당 원본 필지를 지도에서 확인하거나 차이 목록만 엑셀로 저장하는 기능이다.
+46단계 후보는 작업 상태를 로컬 프로젝트 파일로 저장하고 같은 원본을 다시 선택하면 레이어와 이력, 선택 범위를 복원하는 기능이다. 원본이 달라진 경우에는 자동 연결을 중단한다.
 
 ## 운영 과제와 작업 원칙
 
