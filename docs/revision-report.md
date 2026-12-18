@@ -25,3 +25,18 @@
 - [거리표 검수](https://geo-workbench-33r.pages.dev/guides/distance-review/)는 도로 최단거리의 변화, 누락 후 재입력 사례와 보고서 시트별 확인 방법을 설명한다.
 - 홈과 9개 가이드, [사이트맵](https://geo-workbench-33r.pages.dev/sitemap.xml)에서 두 문서로 직접 이동한다. 전용 대표 주소와 탐색 경로 구조화 데이터를 추가했다. 페이지 본문은 스크립트 없이도 읽을 수 있다.
 - [구글 사이트맵 보고서](https://support.google.com/webmasters/answer/7451001?hl=ko)와 [네이버 콘텐츠 노출 및 클릭](https://searchadvisor.naver.com/guide/report-expose-ctr)의 집계 결과로 노출을 확인한다. 공개 주소의 정상 응답이나 갱신 요청 접수만으로 실제 순위와 방문 수를 판단할 수 없다. 사용자 파일·검색어·좌표는 수집 요청에 넣지 않는다.
+
+## 2026년 12월 18일 운영 검증
+
+[웹 main](https://github.com/jsb3182/geo-workbench-web/commit/cd3f39fbb963f07c42bfb20029e25243c6dc37b4) · [인프라 main](https://github.com/jsb3182/geo-workbench-infra/commit/24829a93dd54a42acb01fc851fb9d57885d16a58) · [웹 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50312708103) · [PostGIS 통합 검증](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50312861454) · [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50316601263) · [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50316645681)
+
+- 로컬 웹 회귀 시험 175건과 인프라 시험 63건을 통과했다. 320~1,440px에서 보고서 버튼과 좌표 선택, 낮은 화면에서 사용법 메뉴의 키보드 이동을 확인했다. 스타일 파일 5개를 검사했고 의존성 감사에서 알려진 취약점은 0건이었다.
+- 웹 기능 브랜치와 운영 배포의 전체 시험은 각각 656건 통과, 로컬 GPU와 전용 자료가 필요한 2건 제외로 끝났다. GitHub Pages에서 첫 실행 중 GitHub의 HTTP 503 응답이 한 번 발생했다. 공개 10개 주소의 HTTP 200과 대표 주소 일치를 개별 확인하고 같은 조건으로 103건을 다시 실행해 모두 통과했다. 운영 도메인에서도 103건을 통과했다.
+- 브이월드 연결을 차단하고 운영 도로망으로 재계산한 예제의 사본만 수정했다. 부분 수정은 해소 2곳과 남음 1곳, 전체 수정은 해소 3곳, 오류 추가는 남음 1곳과 신규 2곳으로 보고서와 화면이 일치했다. 운영에서 내려받은 XLSX를 다시 열어 네 시트와 기본 10열·좌표 선택 16열, 지도 번호와 좌표 출처를 대조했다.
+- 보고서 검증 시나리오에서 쓰기 요청·로컬 PC 호출·시험용 좌표와 파일명의 요청 주소 노출은 0건이었다. 좌표 기본 제외와 선택 초기화, 사용자 문자열의 수식 실행 방지, 외부 링크 차단을 시험했다. 비로그인 접속과 HTTPS 전환, 보안 헤더, PostGIS 권한과 재적재, 게시판 권한과 쿠키 검사도 통과했다.
+
+### 검색 갱신 확인
+
+- 배포한 홈과 가이드 9개의 사이트맵 등록, 공개 응답, 대표 주소와 검색 허용을 확인했다. 구글과 네이버 소유 확인 파일의 HTTP 200 응답이 각각 원본과 일치했다.
+- 한국 시간 23시 57분에 변경된 공개 주소 10개를 [네이버 IndexNow](https://searchadvisor.naver.com/guide/indexnow-request)로 한 번 제출해 HTTP 200 응답을 받았다. 검증용 공개 확인값과 운영 주소만 사용했다.
+- 기존에 구글에 제출한 사이트맵 주소를 유지했다. 이번에는 Search Console 소유자 화면에 연결할 수 없어 별도의 재제출과 현재 처리 상태를 확인하지 못했다. 두 검색엔진의 색인 수, 검색어별 노출·클릭, 순위 증감은 미확인이다.
