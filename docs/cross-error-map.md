@@ -34,6 +34,10 @@
 
 좌표는 기본으로 제외한다. **좌표 포함**을 체크하면 좌표 출처와 경도·위도 세 열을 추가한다. 파일을 교체하면 선택이 해제된다. 체크 여부와 관계없이 장소명과 주소가 들어가므로 공유 전에 확인한다.
 
+## 수정본 검수
+
+[수정한 변화표 불러오기](cross-revision.md)를 이용하면 첫 변화표와 자동으로 대조한다. 수정본의 오류 지도와 오류 엑셀에는 해결한 장소가 다시 나타나지 않는다.
+
 ## 2026년 12월 18일 검증과 배포
 
 [웹 main 병합](https://github.com/jsb3182/geo-workbench-web/commit/cc3a453de31bab1d223604ba934ff0631d8be230) · [웹 기능 브랜치 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50269329147) · [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50272681792) · [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50272707111)
