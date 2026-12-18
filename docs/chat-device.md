@@ -29,3 +29,10 @@
 [질문 처리](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/deviceDialogue.ts)에서 명확한 명령은 기존 해석을 우선한다. 앞 대화를 가리키는 말이 있으면 관련 문맥을 제공한다. 추론이 필요한 질문에서 모델은 일반 설명을 생성하거나 허용된 지도 도구와 시설 이름 중 하나를 제시한다. 조건은 사용자가 확인한다. 모델이 임의의 코드를 실행하거나 새 주소와 수치로 분석하지 않는다. [분석 기억](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/analysisMemory.ts)에서 보관한 위치와 경로는 브라우저에서 다시 사용한다.
 
 작은 모델은 주제와 이름을 잘못 연결하거나 부정확한 설명을 만들 수 있다. 모든 문장과 장기 기억을 보장하지 않는다. 실제 거리는 도로망과 좌표, 반경과 필지 면적은 GIS 도구로 계산한다. 기존과 같이 장소명, 주변 검색 범위와 시설 종류는 해당 검색 시 브이월드로 전송하며 교통은 지원 권역으로 조회한다.
+
+## 2026년 12월 18일 배포 검증
+
+- [웹 main](https://github.com/jsb3182/geo-workbench-web/commit/86c4e25b69e6a76d80ed42daad6c7dbf6f8421ff)과 [인프라 main](https://github.com/jsb3182/geo-workbench-infra/commit/a7bdb189bbd9908749839f28fa91824ddfdb2a94)을 반영했다. [웹 브랜치 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50228180150)과 [웹과 API 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50230405108)에서 Chrome 593건을 각각 통과했다. 원격에서 제외한 개인용 Qwen GPU 시험 2건은 로컬에서 통과했다. 설치된 PyTorch와 맞지 않는 선택적 C++ 확장은 생략됐다.
+- 로컬 웹 149건, 배포 도구 및 공개 API 56건, [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50230365603) 80건과 운영 웹 79건을 확인했다. 패키지 감사에서 보고된 취약점은 0건이었다. 320~1,440 px 여섯 화면 폭과 Hallmark 검사, PostGIS 권한과 재적재, 비로그인 HTTPS 및 게시판 쿠키 검사도 통과했다.
+- 공개 서비스의 새 Chrome 세션에서 19개 모델 조각을 내려받고 검증했다. 이 시험 환경에서 처음 준비는 약 76초였다. 모델이 관여한 네 가지 질문은 약 3~11초가 걸렸다. 기기와 회선, 캐시 상태에 따라 달라진다. 여섯 화면 폭은 같은 PC 브라우저의 창 크기로 확인했다.
+- 실제 모델로 서울역 주변 도서관 명칭 검색, 직선거리 확인, 직전 위치 반경 700 m, 이전 경로 반전, 별명 재질문과 새 대화 초기화를 확인했다. 외부 모델 호스트와 운영자 PC 연결은 관찰되지 않았다. 질문 해석 품질을 보장하는 수치는 아니다. 소형 모델이 입력을 되풀이하거나 시설을 잘못 고를 수 있어 실행 전 확인을 둔다.
