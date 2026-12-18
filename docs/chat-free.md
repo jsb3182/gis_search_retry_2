@@ -24,7 +24,7 @@
 
 ## 질문 해석과 제한
 
-[일상어 해석](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/freeQuestion.ts)과 [기능 안내](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/chatAnswers.ts)는 현재 탭에서 동작한다. 지원하는 질문 유형과 미리 작성한 설명을 사용한다. 일부 기능명은 한글 자모 하나가 다르면 수정안을 확인받고, 모호한 지점은 사용자 선택을 거친다. 모든 문장을 이해하거나 일반 상식을 생성하는 기능은 없다.
+[일상어 해석](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/freeQuestion.ts)과 [기능 안내](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/chatAnswers.ts)는 현재 탭에서 동작한다. 지원하는 질문 유형과 미리 작성한 설명을 사용한다. 일부 기능명은 한글 자모 하나가 다르면 수정안을 확인받고, 모호한 지점은 사용자 선택을 거친다. 지원하지 않는 표현이 있다. [기기 AI](chat-device.md)를 켜면 방문자 브라우저에서 일반 대화와 분석 제안을 받을 수 있다.
 
 외부 생성형 모델에 대화 원문을 전송하지 않는다. 인증키와 전화번호 등 일부 패턴을 차단해도 모든 개인정보를 식별할 수는 없다. 대화에 개인정보나 비밀값을 넣지 않는다. 직접 선택해 실행하는 로컬 Qwen과 OpenMausBot의 결과 대조는 기존 검증 경로를 유지한다.
 
