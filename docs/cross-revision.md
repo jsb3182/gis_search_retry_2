@@ -30,6 +30,10 @@
 
 파일당 최대 1MB인 XLSX를 브라우저 안에서 검사한다. 수정본에도 기존 압축 해제 크기, 시트 구조, 수식과 외부 연결 검사를 적용한다. 검수 도중 파일을 바꾸거나 창을 닫으면 앞선 작업을 중단한다. 재검수에 파일 전송, 원격 저장과 배경지도 요청이 필요하지 않다. 오류 엑셀에는 기본으로 장소명과 주소가 들어가므로 공유 전에 확인한다.
 
+## 수정 전후 판정 보관
+
+[비교 보고서 엑셀 저장](revision-report.md)으로 첫 검수와 수정본의 결과를 함께 저장한다. 오류가 전부 해결된 경우도 저장할 수 있다. 수정본의 남은 오류만 필요할 때는 기존 **오류 엑셀 저장**을 사용한다.
+
 ## 2026년 12월 18일 검증과 배포
 
 [웹 main 병합](https://github.com/jsb3182/geo-workbench-web/commit/07862db6cc05ac80873bb2009af6bf1dc7d56bab) · [기능 브랜치 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50284146696) · [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50287517400) · [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50287542328)
