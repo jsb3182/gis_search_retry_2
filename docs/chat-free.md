@@ -27,3 +27,11 @@
 [일상어 해석](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/freeQuestion.ts)과 [기능 안내](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/chat/chatAnswers.ts)는 현재 탭에서 동작한다. 지원하는 질문 유형과 미리 작성한 설명을 사용한다. 일부 기능명은 한글 자모 하나가 다르면 수정안을 확인받고, 모호한 지점은 사용자 선택을 거친다. 모든 문장을 이해하거나 일반 상식을 생성하는 기능은 없다.
 
 외부 생성형 모델에 대화 원문을 전송하지 않는다. 인증키와 전화번호 등 일부 패턴을 차단해도 모든 개인정보를 식별할 수는 없다. 대화에 개인정보나 비밀값을 넣지 않는다. 직접 선택해 실행하는 로컬 Qwen과 OpenMausBot의 결과 대조는 기존 검증 경로를 유지한다.
+
+## 2026년 12월 18일 운영 확인
+
+- [웹 main](https://github.com/jsb3182/geo-workbench-web/commit/f7fb2a0d89affa6be662f847bbe864eae74e5d07)과 [공개 데모](https://github.com/jsb3182/geo-workbench-web/actions/runs/50223227698), [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50223254145)의 버전과 사용 안내가 일치했다.
+- [기능 브랜치 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50220721571)과 운영 배포의 Chrome 시험은 각각 576건 통과, GPU 전용 2건 제외다. 도로와 필지 Qwen 시험은 로컬 GPU로 2건 모두 통과했다. 선택적 C++ 확장은 설치된 PyTorch 버전 차이로 생략됐다.
+- 운영 CSP가 시험 도구의 인라인 스크립트를 차단해 모의 검색 두 건이 시간 초과됐다. 격리 프레임의 메시지를 시험 코드에서 재현하도록 바꿨다. 보안 정책은 유지했다. 재검사에서 로컬 132건, 데모 63건, 운영 62건을 통과했다. 320~1,440 px 여섯 폭에서 입력과 거리 선택을 확인했다.
+- 실제 서비스에서 새 방문자 시나리오 2건을 별도로 확인했다. 서울역 반경 500 m 카페 명칭 96건, 부산역 반경 1 km 약국 명칭 59건 중 각각 가까운 5건이 표시됐다. 두 번 승인해 검색 프레임 두 개가 생성됐고 취소한 건은 생성되지 않았다. 결과 건수는 조회 시점에 따라 달라진다.
+- 서울역에서 용산역까지 직선 2.82 km, 도로 4.05 km를 확인했다. 지적도 응답과 부산 도심 교통 자료의 수집 시각도 확인했다. 외부 접속, HTTPS 전환, 응답 헤더, 게시판 DB와 방문자 쿠키 검사, PostGIS 권한·재적재 시험을 통과했다. 의존성 감사 시점에 보고된 취약점은 0건이었다.
