@@ -2,6 +2,8 @@
 
 [챗봇 열기](https://geo-workbench-33r.pages.dev/#chat) · [예시와 이용 안내](https://geo-workbench-33r.pages.dev/guides/chat/#chat-turns)
 
+[장소 이름만 입력하기와 주변 후보 비교](chat-free.md)에서 일상적인 질문, 시설 20종, 위치 전송 범위도 확인할 수 있다.
+
 ## 직접 확인하기
 
 |입력 순서|기대 결과|
