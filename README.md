@@ -28,6 +28,10 @@
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 원하는 결과를 선택하세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
 
+## 62단계 · 전국 지형과 건물로 3D 거리와 침수 비교
+
+[전국 지형](https://geo-workbench-33r.pages.dev/#terrain)에서 지역이나 경위도를 고르면 브이월드 연결 없이 주변 320m를 볼 수 있습니다. [침수 실험](https://geo-workbench-33r.pages.dev/#rain)에서 투수 면적에 따른 차이를 비교하세요. 재난 예보에는 사용할 수 없습니다. [사용 방법과 자료의 한계](docs/national-3d.md)
+
 ## 61단계 · 교차 검수 비교 보고서와 검색 안내
 
 [엑셀 주소 변환](https://geo-workbench-33r.pages.dev/guides/excel-geocoding/)에서 주소 열을 정리하고 위도·경도를 찾는 예시를 확인하세요. [도로 최단거리와 거리표 검수](https://geo-workbench-33r.pages.dev/guides/distance-review/)에서 수정본까지 비교하면 **비교 보고서 엑셀 저장**으로 전후 판정과 오류를 네 시트에 정리할 수 있습니다. [보고서 사용 방법과 검색 개선 내역](docs/revision-report.md)
