@@ -2,6 +2,8 @@
 
 [3D 지도](https://geo-workbench-33r.pages.dev/#3d) · [거리 상세](https://geo-workbench-33r.pages.dev/#street) · [침수 실험](https://geo-workbench-33r.pages.dev/#flood) · [독립 지형](https://geo-workbench-33r.pages.dev/#terrain) · [사용 안내](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/)
 
+> [64단계 기본 지도](globe-fill.md)에서는 지도 이동만으로 보완층이 표시된다. 아래는 국토부 건물 도형을 대조하는 상세 화면의 사용법이다.
+
 ## 사용 방법
 
 1. **3D → 건물 보완**을 누르면 화면 중심 주변 약 320m × 320m를 Three.js 전경으로 연다. 거리 상세와 침수 실험도 분석을 시작하면 자동으로 건물을 대조한다. 이동 중에는 건물 조회를 반복하지 않는다.
