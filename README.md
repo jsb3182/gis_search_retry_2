@@ -28,6 +28,10 @@
 
 [거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 학교 주변을 검색하고 원하는 결과를 선택하세요. **통학로**에서 지면에 경로를 직접 그리면 수평 거리를 보면서 걸을 수 있습니다. **실내지도**는 보유한 층별 도면을 열고, **거리뷰**는 360도 사진이나 카카오 로드뷰로 주변을 확인합니다. 보도와 통행 가능 여부는 검증하지 않습니다. [사용법과 자료 범위](docs/school-street.md)
 
+## 67단계 · 다중 지번 조회 재개
+
+[필지 검색](https://geo-workbench-33r.pages.dev/#parcels)에서 조회를 멈춰도 확인한 경계는 같은 탭에 남는다. [남은 지번 이어서 조회](docs/parcel-resume.md)로 미완료 지번부터 계속한다. 경계가 없는 지번은 따로 다시 확인할 수 있다. 모든 경계가 확인되어야 합치기와 면적 합계, 파일 저장이 가능하다.
+
 ## 66단계 · 브이월드 사용량 확인과 일괄 조회 재개
 
 상단 열쇠 버튼에서 주소·장소·공간자료·건물 WFS 요청 횟수를 확인한다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서 통신·인증·한도 오류로 중단되면 [미완료 행부터 이어갈 수 있다](docs/batch-resume.md). 이동량 추가 학습과 검증은 [로컬 AI 저장소](https://github.com/jsb3182/geo-workbench-ai/blob/main/TRAINING.md)에 기록했다.
