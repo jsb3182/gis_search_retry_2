@@ -2,6 +2,8 @@
 
 [전국 지형](https://geo-workbench-33r.pages.dev/#terrain) · [침수 실험](https://geo-workbench-33r.pages.dev/#rain) · [자료 설명](https://geo-workbench-33r.pages.dev/guides/spatial-analysis/#national) · [계획](roadmap.md)
 
+> 아래 건물 출처와 표본 수는 62단계 당시의 기록이다. 현재 사용하는 건물 자료, 새 타일 형식과 높이 근거는 [63단계 건물 자동 보완](public-buildings.md)을 참고한다.
+
 ## 시작하기
 
 1. 지도 위 **전국 지형**을 누른다. 위 바로가기로 시작하면 브이월드 인증키도 요청하지 않는다. 인터넷과 WebGL 2가 필요하다.
@@ -25,7 +27,7 @@
 
 > produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
 
-건물 파생 데이터는 [ODbL 1.0](https://www.openstreetmap.org/copyright)으로 배포한다. [색인](https://geo-workbench-33r.pages.dev/korea/buildings/index.json)의 tiles 키에 .bin을 붙여 같은 경로에서 받는다. gzip을 풀면 외곽 번호, 높이(m), 지상층 수, 고리 목록 순서의 JSON 배열이다. 0은 높이 또는 층수 미상이다. 첫 고리가 외곽이고 이후는 구멍이다. 경도·위도 정수는 100만으로 나누면 된다. [건물 변환기](https://github.com/jsb3182/geo-workbench-infra/blob/main/scripts/korea_buildings.py) · [지형 변환기](https://github.com/jsb3182/geo-workbench-infra/blob/main/scripts/korea_terrain.py)
+건물 파생 데이터는 [ODbL 1.0](https://www.openstreetmap.org/copyright)으로 배포한다. [색인](https://geo-workbench-33r.pages.dev/korea/buildings/index.json)의 62단계 버전에서 tiles 키에 .bin을 붙여 같은 경로에서 받는다. gzip을 풀면 외곽 번호, 높이(m), 지상층 수, 고리 목록 순서의 JSON 배열이다. 0은 높이 또는 층수 미상이다. 첫 고리가 외곽이고 이후는 구멍이다. 경도·위도 정수는 100만으로 나누면 된다. [건물 변환기](https://github.com/jsb3182/geo-workbench-infra/blob/main/scripts/korea_buildings.py) · [지형 변환기](https://github.com/jsb3182/geo-workbench-infra/blob/main/scripts/korea_terrain.py)
 
 ## 계산과 보안 경계
 
