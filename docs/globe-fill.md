@@ -32,3 +32,23 @@
 - 작업자가 같은 사이트의 고정된 경로에서 공개 타일을 가져온다. 개별 위치 대신 0.1도 타일 번호가 요청되므로 대략적인 지역은 추론할 수 있다. 자격 증명과 리퍼러를 제외하고 리디렉션을 차단한다. 해시, 응답 크기, 압축 해제 크기, 도형과 좌표 범위를 차례로 확인한다.
 - 자동 보완용 메모리 저장소는 최근 4개 타일과 추정 비용 96MiB를 상한으로 쓴다. 압축 해제 중의 실제 브라우저 메모리는 더 클 수 있다. 5분이 지나면 다음 조회에서 색인을 다시 읽는다. 기능 해제·축소·2D 전환·탭 숨김 시 작업자를 종료한다.
 - [처리 흐름](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/map/globeFill.ts) · [중심 구역 공간 색인](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/street/globeFootprints.ts) · [깊이 판독](https://github.com/jsb3182/geo-workbench-web/blob/main/src/features/map/globeDepth.ts) · [회귀 시험](https://github.com/jsb3182/geo-workbench-web/blob/main/tests/street-nation.spec.ts)
+
+## 2026년 12월 19일 배포 검증
+
+- [기능 브랜치 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50439810278) 통과 후 [웹 메인 62fcaef](https://github.com/jsb3182/geo-workbench-web/commit/62fcaeff4b5dcf2f81c4745093439fbfcddeede7)으로 병합했다. [운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50441927093) 후 공개 사이트의 revision.txt와 대조했다. 브이월드 원본 파일과 방문자 자료는 저장소에 올리지 않았다.
+- 로컬·GitHub 기능 브랜치·운영 빌드에서 각각 Chrome 727건 통과. 로컬 GPU 및 별도 도로망과 모델이 필요한 챗봇 시험 2건은 제외했다. 합성 지도 게시, 공개 타일 무결성, 격리된 PostGIS 재적재와 권한 검사가 통과했다.
+- 운영 브라우저에서 일반 지도 확대와 드래그, 기능 해제, 원본 표시 끄기와 켜기, 모바일 크기, 2D 복귀를 두 시나리오로 검사했다. 실제 브이월드를 연결했고 건물 보완 버튼을 누르지 않았다. 자동 보완으로 인한 브이월드 WFS 및 데이터 API 추가 호출은 0건이었다.
+
+|확인한 화면|자동 보완층에 들어간 외곽 수|
+|---|---:|
+|전남 목포|84|
+|서울 시청|58|
+|경북 포항|182|
+|포항에서 마우스로 이동한 뒤|167|
+|이동 뒤 모바일 390 × 844 화면에서 건물을 다시 켰을 때|135|
+
+위 수치는 시험 시점의 기기와 화면에 따른 표시 결과다. 원본 도시 모델의 누락 통계나 행정구역별 건물 수로 해석하지 않는다. 실제 지도와 같은 지형 높이에서 깊이가 판독되는 경우에만 추가한다.
+
+### 보안 및 유지보수
+
+웹 잠금 파일의 의존성 감사에서 알려진 취약점 0건을 확인했다. HTTPS 전환, 응답 보안 헤더, 공개 안내문, 비로그인 게시판 쿠키와 권한 분리를 다시 검사했다. 배포 액션의 Node 20 대상 버전이 Node 24로 실행됐다는 경고가 있어 배포 도구의 다음 버전 교체 때 확인한다.
