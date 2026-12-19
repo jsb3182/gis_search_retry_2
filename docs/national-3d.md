@@ -39,3 +39,23 @@
 [Cloudflare Pages의 정적 요청](https://developers.cloudflare.com/pages/functions/pricing/)으로 파일을 제공한다. [무료 플랜 한도](https://developers.cloudflare.com/pages/platform/limits/)는 사이트 20,000파일, 파일당 25MiB, 월 500회 빌드다. [GitHub Actions 공개 저장소의 표준 실행기와 캐시](https://docs.github.com/en/billing/concepts/product-billing/github-actions)를 사용한다. 추가 유료 서버를 만들지 않았다. 요금제·공개 저장소·캐시 용량·데이터 이용 조건이 달라지면 다시 확인한다.
 
 [월별 자료 검증](https://github.com/jsb3182/geo-workbench-infra/blob/main/.github/workflows/korea-cache.yml)은 같은 달의 검증본을 재사용한다. 캐시가 만료되거나 변환기가 바뀌면 다시 생성한다. 예약 배포는 웹 버전과 변환 월을 비교한다. [운영 배포](https://github.com/jsb3182/geo-workbench-infra/blob/main/.github/workflows/deploy-web.yml)는 전체 파일과 해시, 표고 표본 21곳, 무료 파일 한도를 확인한다. 원본 변경으로 지형 검사가 실패하면 기존 게시본을 유지하고 출처와 좌표계를 먼저 확인한다. 캐시 날짜는 변환일이다.
+
+## 2026년 12월 19일 운영 검증
+
+- [웹 main 8f8ba18](https://github.com/jsb3182/geo-workbench-web/commit/8f8ba18771826c8fdf6f4623c9fda5ef15b7f479) · [인프라 main fe2d57a](https://github.com/jsb3182/geo-workbench-infra/commit/fe2d57ac4707120b2ad8fe36e76fccc1c3e2b1a9) · [웹과 API 배포 성공](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50423627200)
+- [웹 브랜치 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50421475545)과 로컬 Chrome에서 각각 681건 통과, 로컬 GPU·전국 도로망 원본 및 어댑터가 필요한 LLM 시험 2건 생략. 처음 로컬에서 허용 목록에 없는 포트로 실행해 게시판 세 건이 시간 초과됐다. 허용된 5194에서 전체를 재실행했다.
+- [지형·건물 생성](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50421847866)은 Python 시험 13건과 색인·표고 검사 3건, [PostGIS 통합 검증](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50421847739)을 통과했다. 건물 원본 서버가 연결을 거절한 경우에도 재시도하도록 수정했다. 배포 스크립트·API 회귀 66건 통과. 웹과 인프라 npm 감사에서 알려진 취약점 0건. HTTPS 전환과 보안 헤더, 비로그인 방문자의 게시판 권한·쿠키, 운영 버전과 표본 파일을 대조했다.
+- [운영 색인](https://geo-workbench-33r.pages.dev/korea/index.json)을 다시 열어 지형 1,088장, 건물 1,236장, 외곽 1,403,529개와 변환 제외 28개를 확인했다. 압축 타일 합계는 약 271MiB다.
+- 브이월드와 로컬 서버 등 외부 출처 및 지도 설정 요청을 차단한 새 Chrome에서 21개 구역 모두 강우 시계열을 계산했다. 별도로 기존 [거리](https://geo-workbench-33r.pages.dev/#street)와 [침수](https://geo-workbench-33r.pages.dev/#flood)에서도 브이월드 연결 실패 후 독립 자료로 서울 남산 경위도를 열었다.
+
+|검증 구역|320m 사각형에 교차한 건물 외곽 수|
+|---|---|
+|서울 시청, 부산 해운대, 대구 동성로, 인천 송도, 광주 시청, 대전 시청, 울산 도심|64, 18, 212, 20, 8, 6, 16|
+|세종 나성동, 경기 수원, 강원 춘천, 충북 청주, 충남 천안, 전북 전주, 전남 목포|15, 55, 28, 6, 16, 89, 3|
+|경북 포항, 경남 창원, 제주 제주시, 강원 강릉, 경북 울릉 도동, 제주 서귀포, 독도|0, 34, 258, 16, 5, 65, 6|
+
+포항 대표점 주변에는 색인에 든 건물이 없어 지형만 반영했다. 이 결과로 포항 전체의 제공 여부를 판단할 수 없다.
+
+### 송도 비교 예시
+
+등록 높이 2개를 포함한 건물 외곽 20개와 보간 표고 5.0~12.9m를 확인했다. 시간당 80mm의 비를 60분, 시간당 배수 10mm로 가정했다. 강우가 끝난 시점에 건물 밖 투수 면적을 20%에서 80%로 늘리면 1cm 이상 침수 면적이 24,016㎡에서 22,560㎡로 1,456㎡ 감소했다. 실제 송도의 관측값이나 사업 효과를 뜻하지 않는다.
