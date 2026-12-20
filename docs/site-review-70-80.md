@@ -1,5 +1,7 @@
 # 70~80단계 부지 비교 분석과 검토서
 
+이 글은 첫 검증 시점의 기록이다. 이후 강우·경로·저장 형식과 최종 시험 범위는 [70~90단계 인수 시험 기록](site-acceptance-results.md)에서 확인한다.
+
 2026-12-20 · 로컬 기능 브랜치 `feature/site-review-70-80` · [자료 대장과 결합 보류 근거](site-data-70-80.md) · [이전 단계](terrain-profile.md) · [27개 메뉴 원검토](vworld-feasibility.md)
 
 ## 직접 사용하기
