@@ -2,7 +2,9 @@
 
 2026년 12월 20일 기준 · [프로젝트 홈](../README.md) · [디자인 유지와 Vue·Java·DB 구조 개편](architecture.md) · [11단계까지의 작업일지](worklog-2026-12-13.md) · [12단계 검증 기록](map-sharing.md) · [13단계 검증 기록](flood-comparison.md) · [14단계 증감 지도](flood-comparison.md#change-map) · [15단계 시간 지도](flood-comparison.md#timing-map) · [16단계 수심 그래프](flood-comparison.md#depth-chart) · [17단계 지점 비교](flood-comparison.md#point-comparison) · [18단계 시각 이동](flood-comparison.md#time-jumps) · [19단계 교차 영역](layer-intersection.md) · [20단계 잘라내기와 차집합](layer-intersection.md#partition) · [21단계 속성별 디졸브](layer-dissolve.md) · [22단계 거리별 버퍼](layer-buffer.md) · [23단계 영향권 필지](buffer-parcels.md) · [24단계 필지 선별과 엑셀](impact-filter.md) · [25단계 거리 구간 통계](distance-bands.md) · [26단계 속성별 집계와 3D 복구](band-groups.md) · [27단계 지도에서 필지 찾기](band-selection.md) · [28단계 여러 지목 비교](band-compare.md) · [29단계 그룹 공간자료 저장](group-package.md) · [30단계 그룹 복원과 엑셀 대조](reopen-groups.md) · [31단계 대조 오류 검토](group-issues.md) · [32단계 전후 오류와 잔여 확인](group-changes.md) · [33단계 남은 오류 검토](group-review.md) · [34단계 QGIS 검토 필지](review-parcels.md) · [35단계 수정 이력](revision-history.md) · [36단계 필지별 조회](parcel-history.md) · [37단계 선택 이력 저장](selected-history.md) · [38단계 조회 결과 전체 선택](filtered-history.md) · [39단계 엑셀 미리보기](history-preview.md) · [40단계 변화 상세와 게시판](history-detail.md) · [41단계 유형별 필지 찾기](history-parcels.md) · [42단계 전체 지도 보기](history-extent.md) · [43단계 변화 목록 저장](history-export.md) · [44단계 저장 파일 검수](history-file-check.md) · [45단계 차이 사유별 조회](history-differences.md) · [46단계 검수 프로젝트](snap-project.md) · [47단계 일괄 조회 재개](batch-resume.md) · [48단계 한국어 공간분석 대화](chat-intent.md) · [49단계 장소 후보 선택](place-choice.md) · [50단계 지역별 장소 검색](place-pages.md) · [51단계 관심 장소 비교](place-compare.md) · [52단계 목적지별 거리표](place-distances.md) · [53단계 거리표 엑셀 저장](distance-excel.md) · [54단계 거리표 엑셀 검수](distance-review.md) · [55단계 관심 장소 복원](distance-restore.md) · [56단계 거리 변화별 선별과 엑셀](distance-changes.md) · [57단계 변화표 검수](distance-change-review.md) · [58단계 거리표 교차 검수](distance-cross-check.md) · [59단계 오류 지도와 엑셀](cross-error-map.md) · [60단계 수정 전후 오류 비교](cross-revision.md) · [61단계 비교 보고서와 검색 개선](revision-report.md) · [챗봇 모델 확인](chat-model-check.md) · [3D 통학로와 실내지도](school-street.md)
 
-**67단계에서 [다중 지번 조회 재개](parcel-resume.md)를 추가했다.** 확인한 경계는 지도에 남기고, 누락된 경계가 있으면 전체 면적 계산을 보류한다.
+**68단계에서는 [경계 없음·미완료를 선별해 수정한 지번만 조회](parcel-correction.md)한다.** 수정 전후 번호를 대조하고 다른 페이지에 있는 수정분까지 한 번에 반영한다.
+
+67단계에서 [다중 지번 조회 재개](parcel-resume.md)를 추가했다. 확인한 경계는 지도에 남기고, 누락된 경계가 있으면 전체 면적 계산을 보류한다.
 
 66단계에서 [공용 키 사용량과 조회 재개](batch-resume.md)를 개선하고 로컬 이동량 모델의 예측 요청 거절을 보강했다. 65단계에서 [주제도](theme-layers.md)를 겹쳐도 행정경계가 보이도록 표시 순서를 바꿨다. 64단계의 [3D 지도 자동 표시](globe-fill.md)로 지면만 보이는 건물을 채운다. [건물 자동 보완](public-buildings.md)으로 지방 소도시와 외곽을 포함해 선택한 구역의 건물을 대조한다. [전국 지형](national-3d.md)으로 3D 거리와 침수 실험을 연다. 브이월드가 중단돼도 지역과 좌표를 지정할 수 있다. [게시판](https://geo-workbench-33r.pages.dev/#board)에서 공지와 질문을 검색하고 질문·제안을 작성하거나 수정한다. 교통은 국내에서 수집해 서울 PostGIS에 변경분을 반영한다. [스냅 검수](https://geo-workbench-33r.pages.dev/#snap)에서 레이어 순서와 투명도를 조절하고, 속성표에서 선택한 면을 추출하거나 보정 전후의 경계를 함께 확대해 비교할 수 있다. [파일 일괄](https://geo-workbench-33r.pages.dev/#batch)에서는 엑셀 주소와 필지를 연결하고 원본 행 단위로 검토한다. [공간분석 챗봇](https://geo-workbench-33r.pages.dev/#chat)은 필지 집계 전에 범위와 면적 조건을 보여 준다. [공개 Windows 0.2.2](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)는 미리보기까지 지원한다. Windows 0.3.0은 로컬 검증본으로 유지한다.
 
@@ -14,7 +16,7 @@
 
 |영역|사용 가능한 기능|남은 제약|
 |---|---|---|
-|지도·검색|브이월드 기본·위성·하이브리드, 2D·3D 전환, 주소·장소·지도 클릭 조회, 지역별 장소 검색과 페이지 이동, 관심 장소 비교와 출발지·도착지 지정, 목적지별 거리표와 경로 확인, 정렬 순서대로 엑셀 저장과 재검수, 장소 복원과 도로 거리 증감 비교, 변화별 지도 표시와 변화표 저장·검수, 세 파일 교차 검수와 오류 지도·엑셀, 수정 전후 오류 비교와 보고서 저장, 다중 지번 검색과 필지 합치기|공용 지도 키는 등록된 운영 주소에서 제공한다. Windows에서 실제 지도를 사용할 때는 개인 키가 필요하다.|
+|지도·검색|브이월드 기본·위성·하이브리드, 2D·3D 전환, 주소·장소·지도 클릭 조회, 지역별 장소 검색과 페이지 이동, 관심 장소 비교와 출발지·도착지 지정, 목적지별 거리표와 경로 확인, 정렬 순서대로 엑셀 저장과 재검수, 장소 복원과 도로 거리 증감 비교, 변화별 지도 표시와 변화표 저장·검수, 세 파일 교차 검수와 오류 지도·엑셀, 수정 전후 오류 비교와 보고서 저장, 다중 지번 검색과 필지 합치기, 수정 지번만 재조회|공용 지도 키는 등록된 운영 주소에서 제공한다. Windows에서 실제 지도를 사용할 때는 개인 키가 필요하다.|
 |자료 추출|지도 영역·선택 필지·읍면동으로 조회하고 공개 웹에서 GeoPackage와 CSV를 내려받는다. Windows에서는 SHP ZIP도 지원한다.|공개 웹은 조회당 최대 1,000건이다. 공용 키의 일괄 조회 잔량은 탭당 20회에서 이미 보낸 요청 수를 뺀 값이다.|
 |독립 지형|[3D 거리](https://geo-workbench-33r.pages.dev/#terrain)와 [침수 실험](https://geo-workbench-33r.pages.dev/#rain)에서 지점과 투수 면적을 바꿔 본다.|과거 지형과 건물 등록 누락을 고려한다. 해안·재난 예측에 사용할 수 없다.|
 |전국 3D|[거리 상세](https://geo-workbench-33r.pages.dev/#street)에서 지점을 찍거나 검색하면 [통합건물 WFS](school-street.md#전국-자동-조회의-운영-범위)를 자동 조회한다. 건물을 확대하고 [통학로](school-street.md)를 그려 건물·학구·실내 도면·거리 사진을 살펴본다. [GeoServer 캐시](school-street.md#geoserver-건물-캐시)로 같은 구역을 다시 열 수 있다. [침수 실험](https://geo-workbench-33r.pages.dev/#flood)에서 가상 강우를 재생한다.|거리에서는 등록 높이를 우선하고 없으면 층수로 추정한다. 보행은 가상이며 안전 경로를 보장하지 않는다. 침수 실험을 재난 예보로 사용할 수 없다.|
@@ -31,7 +33,7 @@
 
 ## 완료한 작업과 다음 단계
 
-67단계까지의 작업과 단계별 검증 기록을 정리했다.
+68단계까지의 작업과 단계별 검증 기록을 정리했다.
 
 ### 8단계 · 보정 결과 저장과 재검사 완료
 
@@ -301,6 +303,10 @@
 
 [수정한 변화표 불러오기](cross-revision.md)는 첫 변화표와 최신 수정본을 지도 번호로 대조한다. 같은 장소에서 오류 유형이 달라지면 이전과 현재 판정을 나란히 보여 준다. 원본과 연결할 수 없는 행과 변화표 자체 오류는 장소 집계와 구분한다.
 
+### 68단계 · 누락·미완료 선별과 수정 지번 조회
+
+[지번 교정](parcel-correction.md)은 원래 순서를 유지하고 중복·범위·다른 동이 포함된 수정안을 차단한다. [브이월드 검토](vworld-feasibility.md)에 전국 파일과 API의 이용조건, 분석 및 시뮬레이션 27개 메뉴의 구현 가능성을 기록했다.
+
 ### 67단계 · 확인한 필지 보존과 미완료 지번 재개
 
 [지번별 처리와 검증 기록](parcel-resume.md)에 통신 중단, 키 교체, 경계 없음, 중복 응답, 다른 번호의 경계를 구분하는 기준을 정리했다. 일부 경계만 받은 상태에서는 미리보기와 개별 위치 확인만 지원한다.
@@ -333,7 +339,7 @@
 
 ## 다음 개발 순서 제안
 
-68단계 후보는 다중 지번 조회 결과에서 경계 없는 지번과 미완료 지번을 따로 골라 확인하는 기능이다. 지번을 수정하기 전에 기존 번호와 새 번호를 대조하고, 같은 법정동에서 바뀐 번호만 다시 조회할 수 있는지 검증한다. 이때도 확인하지 않은 경계를 집계에 포함하지 않는다.
+69단계 후보는 [전국 공개 지형](national-3d.md) 기반 고도·경사도·지형단면이다. 경로에 따른 고도와 누적 오르막을 표시하고 합성 경사면, 해안, 결측 타일에서 정확도를 확인한다. 이후 조망과 가시면적, 가상 건물의 그림자 비교 순으로 검토한다. 인허가와 재난 예측에는 별도 자료 및 검증이 필요하다.
 
 ## 운영 과제와 작업 원칙
 
