@@ -1,5 +1,7 @@
 # geo-workbench
 
+[주변 시설과 카페 입지 질문 · 국내 자바 운영 후보](docs/nearby-talk.md) · [한국어 챗봇 개선과 서울 Java 검토](docs/seoul-release.md) · [자료별 이용조건과 보류 기준](docs/site-data-70-80.md)
+
 한국의 주소와 필지를 조회하고 공간 데이터를 추출하거나 경계 오류를 검토하는 GIS 작업실이다. 이 저장소는 다섯 모듈의 진입점이다.
 
 **[2D·3D 지도 열기](https://geo-workbench-33r.pages.dev/)**　[Windows 설치 파일](https://github.com/jsb3182/geo-workbench-desktop/releases/download/v0.2.2/GeoWorkbench-0.2.2.exe)　[릴리스와 SHA256](https://github.com/jsb3182/geo-workbench-desktop/releases/tag/v0.2.2)

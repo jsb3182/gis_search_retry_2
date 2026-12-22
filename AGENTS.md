@@ -17,12 +17,12 @@
   5) [`geo-workbench-infra`](https://github.com/jsb3182/geo-workbench-infra): 0원 무료 배포·유지보수 중앙 허브
 
 ================================================================
-2. 0원 무료 배포 전략 및 아키텍처 (GeoServer 미사용, 오라클·구글 미사용)
+2. 0원 무료 배포 전략 및 아키텍처 (GeoServer·구글 미사용, Oracle 서울 포함 보류)
 ================================================================
 - [24시간 상시 무료 운영 스택 — 내 PC를 꺼도 24시간 작동]
   1) 프론트엔드(`geo-workbench-web`): **Cloudflare Pages** (또는 Vercel) 영구 무료 CDN 배포.
   2) 대용량 정적 지도/파일(선택): **Cloudflare R2** (10GB 무료) — PMTiles 벡터 타일 또는 대용량 정적 GIS 파일 호스팅 연동 지원.
-  3) 백엔드(`geo-workbench-backend`): 표준 **Docker 컨테이너**로 구성해 **Render 또는 Koyeb 무료 Web Service**로 24시간 자동 배포(카드 등록 불필요).
+  3) 백엔드(`geo-workbench-backend`)는 표준 Docker 컨테이너를 사용한다. **Oracle은 서울 리전까지 보류한다.** 국내 Java 호스팅은 운영비와 초과 과금 방지, 로그·백업·지원 접근 위치, 자료 이용조건과 개인정보 처리를 확인한 뒤 연결한다. 국외 호스팅은 합성 시험에만 사용한다. 가입·설치·키 발급·운영 권한 확대·약관 수락이나 민감자료 전송은 별도 확인한다. [국내 운영 후보와 챗봇 범위](docs/nearby-talk.md)를 참고한다.
   4) 공간 DB: **Supabase 서울 리전(`Northeast Asia (Seoul)`)** — 카드 등록 없이 500MB 무료, PostGIS 기본 지원(`ST_Intersects`, `ST_DWithin`, `ST_AsMVT`). 7일 미사용 시 일시정지 방지를 위해 GitHub Actions에서 3일마다 `/api/health`(DB `SELECT 1`)를 호출하는 `keepalive-supabase.yml`을 필수 구성하라.
 - [내 PC/미니PC 고사양 공개 대안 — PC 켜져 있을 때만 작동]
   - `geo-workbench-infra`에 내 PC의 Docker 백엔드·로컬 AI(Ollama)·로컬 `geocoder-kr`을 공유기 포트포워딩 없이 무료 HTTPS 도메인으로 즉시 공개할 수 있는 **Docker Compose + Cloudflare Tunnel(`cloudflared`)** 템플릿을 함께 구성하라.
@@ -97,7 +97,7 @@
    - Vue 3(Vite, TS) + MapLibre GL JS + KRDS 토큰 + `lucide-vue-next`.
    - `geocoder.gimi9.com` 스타일의 단건 주소↔좌표 변환·대량 CSV/Excel 업로드 지오코딩(진행률·실패 목록·다운로드)·지도 클릭 역지오코딩·좌표계 변환 UI 포함.
    - 브이월드 기본/위성/하이브리드 배경지도, 다중 지번 입력·하이라이트·자동 줌·원클릭 Dissolve, 인기 레이어 추출 UI(BBOX/행정동/선택 필지, GPKG/SHP.zip/CSV, EPSG:5186/4326), 국소 스냅 오류 리스트(클릭 줌인 + 스냅 전/후 면적·정점 Diff 오버레이 미리보기), 지도 클릭 컨텍스트 AI 브리핑 + Evidence JSON·호출 도구명·처리시간(ms)·오답 신고 버튼.
-2. `geo-workbench-backend` (Render/Koyeb 24시간 무료 Docker + Supabase 서울 PostGIS):
+2. `geo-workbench-backend` (국내 Docker 운영 검토 + Supabase 서울 PostGIS):
    - Java 17 + eGovFrame Boot 5.0.1 + JTS(`STRtree`, `GeometrySnapper`) + GeoTools.
    - ① `geocoder-kr` + `geocoder.gimi9.com` 기능 통합 API: 단건/배치(CSV·Excel) 지오코딩, 리버스 지오코딩, GPS 좌표계 변환(`4326↔5186↔3857`), 주소 정규화 (`GeocoderPort` 어댑터).
    - ② 브이월드 인기 레이어(`LP_PA_CBND_BUBUN`, `LT_C_UQ111~114`, `LT_C_UD801`, `LT_C_SPBD`, 행정경계) 1,000건 페이징 병합 → SHP(`.zip`, `CP949`+`.cpg`), GPKG, CSV(`UTF-8-BOM`, 중심점+WKT) 변환 및 좌표계 재투영.
@@ -112,7 +112,7 @@
    - Vue `dist/`를 eGovFrame `static/`에 통합 후 JDK 17 `jpackage`로 Java 미설치 PC에서도 실행 가능한 단일 Windows `.exe` 빌드(`scripts/build-exe.ps1`).
    - `gisman/geocoder-kr` 로컬 사이드카 연동: RocksDB 경로 `E:\geo_ai_data\geocoder_db`, 시작 시 `http://127.0.0.1:4002` 헬스체크 후 미실행이면 안내 배너 표시 및 브이월드 자동 폴백.
 5. `geo-workbench-infra` (배포·유지관리 허브):
-   - GitHub Actions: `deploy-web.yml`(Cloudflare Pages/Vercel + Render/Koyeb Docker 자동 배포), `release-exe.yml`(`v*` 태그 Windows `.exe` 릴리즈), `keepalive-supabase.yml`(3일 주기 `/api/health` 호출로 Supabase 무료 DB 절전 방지).
+   - GitHub Actions: `deploy-web.yml`(Cloudflare Pages 게시와 승인 후 국내 Java 연결), `release-exe.yml`(`v*` 태그 Windows `.exe` 릴리즈), `keepalive-supabase.yml`(3일 주기 `/api/health` 호출로 Supabase 무료 DB 절전 방지).
    - 운영·데이터 도구: `uptime-kuma` Docker Compose, 내 PC 공개용 `cloudflared`(Cloudflare Tunnel) Docker Compose 템플릿, Cloudflare R2 PMTiles 업로드 가이드, 공통 `renovate.json`, Sentry 알림 설정 가이드, 로컬 QGIS 정제 `.gpkg` → Supabase 서울 PostGIS 원클릭 적재 스크립트(`scripts/sync_gpkg.ps1`, `ogr2ogr` 기반).
 
 ================================================================
@@ -125,7 +125,7 @@
 - Phase 2: `geo-workbench-backend` 구현(`geocoder-kr`/`geocoder.gimi9.com` 단건·배치 지오코딩·역지오코딩·좌표변환, 비정형 지번 파서, 브이월드 추출기, JTS `STRtree` 국소 스냅 검사기, `ST_AsMVT`, 검수/신고/헬스체크) 및 TDD 단위 테스트 통과.
 - Phase 3: `geo-workbench-web` KRDS 기반 GIS 워크벤치 UI(지오코딩·대량 파일 변환 탭 포함) + 데모 프리셋 3종 구현 → `hallmark` 감사·수정 → `playwright` MCP E2E 검증.
 - Phase 4: `geo-workbench-ai`에서 `E:\geo_ai_data\datasets` 합성 JSONL 1,000건 생성·검증 및 로컬 NVIDIA GPU QLoRA 학습·평가 스크립트 작성, 백엔드 AI 브리핑 연동.
-- Phase 5: `geo-workbench-desktop`(`jpackage` EXE + `geocoder-kr` 사이드카) 및 `geo-workbench-infra`(Cloudflare Pages/R2·Render/Koyeb·Supabase 절전 방지·Cloudflare Tunnel·Uptime Kuma·Sentry·`sync_gpkg.ps1`) 완성, 허브 레포(`gis_search_retry_2`) 통합 `README.md` 작성 후 전체 `$ponytail:ponytail-review` 실행.
+- Phase 5: `geo-workbench-desktop`(`jpackage` EXE + `geocoder-kr` 사이드카) 및 `geo-workbench-infra`(Cloudflare Pages/R2·국내 Docker 배포 준비·Supabase 절전 방지·Cloudflare Tunnel·Uptime Kuma·Sentry·`sync_gpkg.ps1`) 완성, 허브 레포(`gis_search_retry_2`) 통합 `README.md` 작성 후 전체 `$ponytail:ponytail-review` 실행.
 
 - [필수 Git 정리·커밋·푸시 규칙]
   - 허브(`gis_search_retry_2`)의 `.gitignore`에 `geo-workbench-*/`를 반드시 등록해 하위 5개 레포가 중복 추적되지 않게 하라.
