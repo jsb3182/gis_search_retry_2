@@ -61,3 +61,20 @@ python -B -c "import sys,unittest;sys.path.insert(0,'build/qa92-raster');sys.pat
 | 14.1 | B→B | 그림자 · 9시 0분 | 그림자 · 9시 0분 | 그림자 · 9시 0분 | 열기 대기 |
 | 14.2 | X→HTTP 400 | 그림자 · 16시 25분 | 그림자 · 16시 25분 | 그림자 · 16시 25분 | 열기 대기 |
 | 14.3 | C→C | 일조 | 일조 | 일조 | 열기 대기 |
+
+## 원격 병합과 운영 재확인
+
+2026년 12월 22일 확인. 작업 브랜치 `feature/site-review-70-80`에 검증본을 올리고 각 저장소의 main에 병합했다. 초기 웹 두 실행은 후속 보완 커밋으로 대체됐다. 게시에는 [최종 Chrome 전체 시험](https://github.com/jsb3182/geo-workbench-web/actions/runs/50812465036)과 [교통 PostGIS 검사](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50809958877)를 통과한 소스를 사용했다.
+
+| 저장소 | 기능 브랜치 | main |
+|---|---|---|
+| 웹 | f5d93a6 | [5072f7c](https://github.com/jsb3182/geo-workbench-web/commit/5072f7c) |
+| 서버 | 2951f68 | [4e1a425](https://github.com/jsb3182/geo-workbench-backend/commit/4e1a425) |
+| AI | 8496ea7 | [3f601af](https://github.com/jsb3182/geo-workbench-ai/commit/3f601af) |
+| Windows | 04a3192 | [4cbebf5](https://github.com/jsb3182/geo-workbench-desktop/commit/4cbebf5) |
+| 인프라 | 329fa38 | [798966c](https://github.com/jsb3182/geo-workbench-infra/commit/798966c) |
+
+- [Cloudflare 운영 배포](https://github.com/jsb3182/geo-workbench-infra/actions/runs/50816933353)의 웹 검사, 전국 지형·건물 생성, PostGIS 통합 시험과 게시가 모두 성공했다. [데모 게시](https://github.com/jsb3182/geo-workbench-web/actions/runs/50816921057)도 성공했다. 두 사이트의 revision.txt를 웹 main 전체 커밋과 대조했다.
+- [운영 챗봇](https://geo-workbench-33r.pages.dev/#chat)과 [합성 데모](https://jsb3182.github.io/geo-workbench-web/#chat)에서 새 브라우저를 열고 로컬 AI와 제삼자 요청을 차단했다. 1440×920과 390×844에서 각각 기존 오답 2건, 신규 30건, 추가 18건을 대화 묶음별로 입력했다. 네 환경 모두 50/50으로 제안과 재질문·보류가 일치했다. 승인 전 부지 분석 실행, 외부 POST, 페이지 오류, 문서 가로 넘침이 없었다. 실제 휴대전화 기기 시험이나 모든 발화에 대한 보증은 아니다.
+- 인프라의 `node scripts/check-public.mjs`와 `node scripts/check-board.mjs`로 HTTPS 전환, CSP와 응답 보안 헤더, 게시판 읽기·권한 분리와 쿠키를 점검했다. 별도 서울 DB 상태 함수 응답도 정상이었다. 운영 글 작성이나 사용자 자료 전송은 하지 않았다.
+- 서버 이미지 게시와 웹 배포는 별개다. 운영 Java 접속점과 배포 훅이 등록되지 않은 상태이므로 새 Spring Boot로 운영 프로세스가 교체됐다고 해석할 수 없다. 신규 키·배포 권한을 만들지 않았다. 로컬 4B 모델의 가중치, 설치 파일, 원본 데이터와 빌드 산출물은 Git 이력에서 제외했다.
