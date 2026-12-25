@@ -2,6 +2,8 @@
 
 2026-12-22 · [공개 챗봇](https://geo-workbench-33r.pages.dev/#chat) · [사용 안내](https://geo-workbench-33r.pages.dev/guides/chat/) · [구현과 시험](https://github.com/jsb3182/geo-workbench-web/tree/63f337cdd8f7e63fae27b918e9018f70fab0913d) · [기존 지도 중심 검색과 운영 한계](nearby-talk.md)
 
+[12월 25일 후속 검증과 공통 출발점 기준](verified-gis-results.md)에서 3D 미리보기와 통계, 수집 시각 변경까지 확인할 수 있다.
+
 ## 지도에서 확인하기
 
 1. 챗봇에 **내 위치에서 가장 가까운 병원** 또는 **내 위치 근처 대피소**를 입력한다. 한 번에 한 종류를 비교한다. 두 대상을 함께 물으면 먼저 선택한다.
