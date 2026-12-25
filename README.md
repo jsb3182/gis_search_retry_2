@@ -1,6 +1,6 @@
 # geo-workbench
 
-[서울 교통 자동 수집과 지도 반영 준비 · 무료 한도와 검증 범위](docs/seoul-traffic.md)
+[서울 교통 수집 예약과 지도 조회 · 기관 연결 상태와 무료 한도](docs/seoul-traffic.md)
 
 [필지·도로·통계 검증과 한국어 질문 개선](docs/verified-gis-results.md) · [내 위치 도로 비교와 짧은 통계지도 질문](docs/facility-routes.md)
 
