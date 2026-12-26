@@ -1,12 +1,13 @@
 import {createRequire} from 'node:module'
 import assert from 'node:assert/strict'
+import {time,verifyMapCount} from './map-count.mjs'
 
 // 운영 지도의 기존 사용자 세션만 관찰한다. 기관 요청, DB 쓰기, 타이머 변경, 가짜 응답이 없다.
 const {chromium}=createRequire(new URL('../geo-workbench-web/package.json',import.meta.url))('playwright')
 const base='https://geo-workbench-33r.pages.dev/'
 const wait=process.argv[2]==='--wait-for-update'
 if(process.argv.length!==(wait?3:2))throw Error('옵션 확인')
-const time=at=>new Date(at+32400000).toISOString().slice(0,16).replace('T',' ')
+
 const route=key=>r=>r.url()===base+'map-layers?layer='+key
 async function observe(browser,width){
   const ctx=await browser.newContext({viewport:{width,height:858},serviceWorkers:'block'})
@@ -33,14 +34,7 @@ async function observe(browser,width){
   })
   const panel=page.locator('.stats-panel')
   async function compare(data){
-    await panel.getByText('교통 자료 기준 '+time(data.at)+' (한국)',{exact:true}).waitFor()
-    const box=(await panel.locator('.extent').textContent()).match(/\d+\.\d+/g).map(Number)
-    const [w,s,e,t]=box
-    assert(w<e&&s<t)
-    const independent=data.items.filter(p=>p.kind===kind&&p.x>=w&&p.x<=e&&p.y>=s&&p.y<=t).length
-    const shown=Number((await panel.locator('[data-total]').innerText()).replaceAll(',',''))
-    assert.equal(independent,shown)
-    assert.equal(await panel.getByText('이전 자료 포함',{exact:true}).count(),Number(data.previous))
+    const {box,shown}=await verifyMapCount(panel,data,kind)
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false)
     assert.equal(requests.navigation,1)
     assert.equal(requests.unsafe+requests.errors,0)
